@@ -247,6 +247,7 @@ Class | Method | HTTP request | Description
 *EzmaxApi::ObjectDiscussionApi* | [**discussion_create_object_v1**](docs/ObjectDiscussionApi.md#discussion_create_object_v1) | **POST** /1/object/discussion | Create a new Discussion
 *EzmaxApi::ObjectDiscussionApi* | [**discussion_delete_object_v1**](docs/ObjectDiscussionApi.md#discussion_delete_object_v1) | **DELETE** /1/object/discussion/{pkiDiscussionID} | Delete an existing Discussion
 *EzmaxApi::ObjectDiscussionApi* | [**discussion_get_object_v2**](docs/ObjectDiscussionApi.md#discussion_get_object_v2) | **GET** /2/object/discussion/{pkiDiscussionID} | Retrieve an existing Discussion
+*EzmaxApi::ObjectDiscussionApi* | [**discussion_improve_message_v1**](docs/ObjectDiscussionApi.md#discussion_improve_message_v1) | **POST** /1/object/discussion/improveMessage | Improve a message using the AI
 *EzmaxApi::ObjectDiscussionApi* | [**discussion_patch_object_v1**](docs/ObjectDiscussionApi.md#discussion_patch_object_v1) | **PATCH** /1/object/discussion/{pkiDiscussionID} | Patch an existing Discussion
 *EzmaxApi::ObjectDiscussionApi* | [**discussion_update_discussionreadstatus_v1**](docs/ObjectDiscussionApi.md#discussion_update_discussionreadstatus_v1) | **POST** /1/object/discussion/{pkiDiscussionID}/updateDiscussionreadstatus | Update the read status of the discussion
 *EzmaxApi::ObjectDiscussionmembershipApi* | [**discussionmembership_create_object_v1**](docs/ObjectDiscussionmembershipApi.md#discussionmembership_create_object_v1) | **POST** /1/object/discussionmembership | Create a new Discussionmembership
@@ -308,6 +309,12 @@ Class | Method | HTTP request | Description
 *EzmaxApi::ObjectEzmaxmaillinglistApi* | [**ezmaxmaillinglist_get_list_v1**](docs/ObjectEzmaxmaillinglistApi.md#ezmaxmaillinglist_get_list_v1) | **GET** /1/object/ezmaxmaillinglist/getList | Retrieve Ezmaxmaillinglist list
 *EzmaxApi::ObjectEzmaxpartnerApi* | [**ezmaxpartner_get_custom_developpers_v1**](docs/ObjectEzmaxpartnerApi.md#ezmaxpartner_get_custom_developpers_v1) | **GET** /1/object/ezmaxpartner/getCustomDeveloppers | Retrieve Ezmaxpartner custom developpers list
 *EzmaxApi::ObjectEzmaxpartnerApi* | [**ezmaxpartner_get_object_v2**](docs/ObjectEzmaxpartnerApi.md#ezmaxpartner_get_object_v2) | **GET** /2/object/ezmaxpartner/{pkiEzmaxpartnerID} | Retrieve an existing Ezmaxpartner
+*EzmaxApi::ObjectEzmaxpartnerproductstageApi* | [**ezmaxpartnerproductstage_get_ezmaxpartnerproductstagepermissions_v1**](docs/ObjectEzmaxpartnerproductstageApi.md#ezmaxpartnerproductstage_get_ezmaxpartnerproductstagepermissions_v1) | **GET** /1/object/ezmaxpartnerproductstage/{pkiEzmaxpartnerproductstageID}/getEzmaxpartnerproductstagepermissions | Retrieve an existing Ezmaxpartnerproductstage's Ezmaxpartnerproductstagepermissions
+*EzmaxApi::ObjectEzmaxpartnerproductstageApi* | [**ezmaxpartnerproductstage_get_ezmaxpartnerproductstagewebhooks_v1**](docs/ObjectEzmaxpartnerproductstageApi.md#ezmaxpartnerproductstage_get_ezmaxpartnerproductstagewebhooks_v1) | **GET** /1/object/ezmaxpartnerproductstage/{pkiEzmaxpartnerproductstageID}/getEzmaxpartnerproductstagewebhooks | Retrieve an existing Ezmaxpartnerproductstage's Ezmaxpartnerproductstagewebhooks
+*EzmaxApi::ObjectEzmaxpartnerproductstageApi* | [**ezmaxpartnerproductstage_get_list_v1**](docs/ObjectEzmaxpartnerproductstageApi.md#ezmaxpartnerproductstage_get_list_v1) | **GET** /1/object/ezmaxpartnerproductstage/getList | Retrieve Ezmaxpartnerproductstage list
+*EzmaxApi::ObjectEzmaxpartnerproductstageApi* | [**ezmaxpartnerproductstage_get_object_v2**](docs/ObjectEzmaxpartnerproductstageApi.md#ezmaxpartnerproductstage_get_object_v2) | **GET** /2/object/ezmaxpartnerproductstage/{pkiEzmaxpartnerproductstageID} | Retrieve an existing Ezmaxpartnerproductstage
+*EzmaxApi::ObjectEzmaxpartnerproductstageApi* | [**ezmaxpartnerproductstage_subscribe_v1**](docs/ObjectEzmaxpartnerproductstageApi.md#ezmaxpartnerproductstage_subscribe_v1) | **POST** /1/object/ezmaxpartnerproductstage/{pkiEzmaxpartnerproductstageID}/subscribe | Subscribe to the Ezmaxpartnerproductstage
+*EzmaxApi::ObjectEzmaxpartnerproductstageApi* | [**ezmaxpartnerproductstage_unsubscribe_v1**](docs/ObjectEzmaxpartnerproductstageApi.md#ezmaxpartnerproductstage_unsubscribe_v1) | **POST** /1/object/ezmaxpartnerproductstage/{pkiEzmaxpartnerproductstageID}/unsubscribe | Unsubscribe to the Ezmaxpartnerproductstage
 *EzmaxApi::ObjectEzmaxproductApi* | [**ezmaxproduct_get_autocomplete_v2**](docs/ObjectEzmaxproductApi.md#ezmaxproduct_get_autocomplete_v2) | **GET** /2/object/ezmaxproduct/getAutocomplete/{sSelector} | Retrieve Ezmaxproducts and IDs
 *EzmaxApi::ObjectEzsignannotationApi* | [**ezsignannotation_create_object_v1**](docs/ObjectEzsignannotationApi.md#ezsignannotation_create_object_v1) | **POST** /1/object/ezsignannotation | Create a new Ezsignannotation
 *EzmaxApi::ObjectEzsignannotationApi* | [**ezsignannotation_delete_object_v1**](docs/ObjectEzsignannotationApi.md#ezsignannotation_delete_object_v1) | **DELETE** /1/object/ezsignannotation/{pkiEzsignannotationID} | Delete an existing Ezsignannotation
@@ -1306,6 +1313,9 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::CustomImportEzsigntemplatepackageRelationRequest](docs/CustomImportEzsigntemplatepackageRelationRequest.md)
  - [EzmaxApi::CustomInscription](docs/CustomInscription.md)
  - [EzmaxApi::CustomInscriptionnotauthenticatedconditionRequest](docs/CustomInscriptionnotauthenticatedconditionRequest.md)
+ - [EzmaxApi::CustomModulePartnerResponseCompound](docs/CustomModulePartnerResponseCompound.md)
+ - [EzmaxApi::CustomModulegroupPartnerResponseCompound](docs/CustomModulegroupPartnerResponseCompound.md)
+ - [EzmaxApi::CustomModulesectionPartnerResponseCompound](docs/CustomModulesectionPartnerResponseCompound.md)
  - [EzmaxApi::CustomNotificationsubsectiongetnotificationtestsResponse](docs/CustomNotificationsubsectiongetnotificationtestsResponse.md)
  - [EzmaxApi::CustomNotificationtestgetelementsResponse](docs/CustomNotificationtestgetelementsResponse.md)
  - [EzmaxApi::CustomNotificationtestgetnotificationtestsResponse](docs/CustomNotificationtestgetnotificationtestsResponse.md)
@@ -1399,6 +1409,9 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::DiscussionDeleteObjectV1Response](docs/DiscussionDeleteObjectV1Response.md)
  - [EzmaxApi::DiscussionGetObjectV2Response](docs/DiscussionGetObjectV2Response.md)
  - [EzmaxApi::DiscussionGetObjectV2ResponseMPayload](docs/DiscussionGetObjectV2ResponseMPayload.md)
+ - [EzmaxApi::DiscussionImproveMessageV1Request](docs/DiscussionImproveMessageV1Request.md)
+ - [EzmaxApi::DiscussionImproveMessageV1Response](docs/DiscussionImproveMessageV1Response.md)
+ - [EzmaxApi::DiscussionImproveMessageV1ResponseMPayload](docs/DiscussionImproveMessageV1ResponseMPayload.md)
  - [EzmaxApi::DiscussionPatchObjectV1Request](docs/DiscussionPatchObjectV1Request.md)
  - [EzmaxApi::DiscussionPatchObjectV1Response](docs/DiscussionPatchObjectV1Response.md)
  - [EzmaxApi::DiscussionRequest](docs/DiscussionRequest.md)
@@ -1600,6 +1613,22 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::EzmaxpartnerResponseCompound](docs/EzmaxpartnerResponseCompound.md)
  - [EzmaxApi::EzmaxpartnerSubscribeV1Request](docs/EzmaxpartnerSubscribeV1Request.md)
  - [EzmaxApi::EzmaxpartnerSubscribeV1Response](docs/EzmaxpartnerSubscribeV1Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetEzmaxpartnerproductstagepermissionsV1Response](docs/EzmaxpartnerproductstageGetEzmaxpartnerproductstagepermissionsV1Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetEzmaxpartnerproductstagepermissionsV1ResponseMPayload](docs/EzmaxpartnerproductstageGetEzmaxpartnerproductstagepermissionsV1ResponseMPayload.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetEzmaxpartnerproductstagewebhooksV1Response](docs/EzmaxpartnerproductstageGetEzmaxpartnerproductstagewebhooksV1Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetEzmaxpartnerproductstagewebhooksV1ResponseMPayload](docs/EzmaxpartnerproductstageGetEzmaxpartnerproductstagewebhooksV1ResponseMPayload.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetListV1Response](docs/EzmaxpartnerproductstageGetListV1Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetListV1ResponseMPayload](docs/EzmaxpartnerproductstageGetListV1ResponseMPayload.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetObjectV2Response](docs/EzmaxpartnerproductstageGetObjectV2Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstageGetObjectV2ResponseMPayload](docs/EzmaxpartnerproductstageGetObjectV2ResponseMPayload.md)
+ - [EzmaxApi::EzmaxpartnerproductstageListElement](docs/EzmaxpartnerproductstageListElement.md)
+ - [EzmaxApi::EzmaxpartnerproductstageResponse](docs/EzmaxpartnerproductstageResponse.md)
+ - [EzmaxApi::EzmaxpartnerproductstageResponseCompound](docs/EzmaxpartnerproductstageResponseCompound.md)
+ - [EzmaxApi::EzmaxpartnerproductstageSubscribeV1Response](docs/EzmaxpartnerproductstageSubscribeV1Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstageUnsubscribeV1Response](docs/EzmaxpartnerproductstageUnsubscribeV1Response.md)
+ - [EzmaxApi::EzmaxpartnerproductstagesubscriptionResponse](docs/EzmaxpartnerproductstagesubscriptionResponse.md)
+ - [EzmaxApi::EzmaxpartnerproductstagewebhookResponse](docs/EzmaxpartnerproductstagewebhookResponse.md)
+ - [EzmaxApi::EzmaxpartnerproductstagewebhookResponseCompound](docs/EzmaxpartnerproductstagewebhookResponseCompound.md)
  - [EzmaxApi::EzmaxproductAutocompleteElementResponse](docs/EzmaxproductAutocompleteElementResponse.md)
  - [EzmaxApi::EzmaxproductGetAutocompleteV2Response](docs/EzmaxproductGetAutocompleteV2Response.md)
  - [EzmaxApi::EzmaxproductGetAutocompleteV2ResponseMPayload](docs/EzmaxproductGetAutocompleteV2ResponseMPayload.md)
@@ -2466,6 +2495,13 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::FieldEEzmaxinvoicingcontractPaymenttype](docs/FieldEEzmaxinvoicingcontractPaymenttype.md)
  - [EzmaxApi::FieldEEzmaxinvoicinguserVariationezsign](docs/FieldEEzmaxinvoicinguserVariationezsign.md)
  - [EzmaxApi::FieldEEzmaxpartnerCustomdevelopment](docs/FieldEEzmaxpartnerCustomdevelopment.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstageCode](docs/FieldEEzmaxpartnerproductstageCode.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstageInstallationtype](docs/FieldEEzmaxpartnerproductstageInstallationtype.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstagewebhookEzmaxpartnerevent](docs/FieldEEzmaxpartnerproductstagewebhookEzmaxpartnerevent.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstagewebhookEzsignevent](docs/FieldEEzmaxpartnerproductstagewebhookEzsignevent.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstagewebhookManagementevent](docs/FieldEEzmaxpartnerproductstagewebhookManagementevent.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstagewebhookModule](docs/FieldEEzmaxpartnerproductstagewebhookModule.md)
+ - [EzmaxApi::FieldEEzmaxpartnerproductstagewebhookRealestateevent](docs/FieldEEzmaxpartnerproductstagewebhookRealestateevent.md)
  - [EzmaxApi::FieldEEzsignannotationType](docs/FieldEEzsignannotationType.md)
  - [EzmaxApi::FieldEEzsignbulksendEzsignformfieldorder](docs/FieldEEzsignbulksendEzsignformfieldorder.md)
  - [EzmaxApi::FieldEEzsignbulksendsignermappingRole](docs/FieldEEzsignbulksendsignermappingRole.md)

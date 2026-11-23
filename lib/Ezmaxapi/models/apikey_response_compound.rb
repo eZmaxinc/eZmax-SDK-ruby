@@ -32,7 +32,7 @@ module EzmaxApi
     # The Apikey for the API key.  This will be hidden if we are not creating or regenerating the Apikey.
     attr_accessor :s_apikey_apikey
 
-    # The Secret for the API key.  This will be hidden if we are not creating or regenerating the Apikey.
+    # The secret of the Apikey
     attr_accessor :s_apikey_secret
 
     # Whether the apikey is active or not
@@ -214,6 +214,11 @@ module EzmaxApi
         invalid_properties.push('invalid value for "obj_contact_name", obj_contact_name cannot be nil.')
       end
 
+      pattern = Regexp.new(/^[0-9a-fA-F]{1,32}$/)
+      if !@s_apikey_secret.nil? && @s_apikey_secret !~ pattern
+        invalid_properties.push("invalid value for \"s_apikey_secret\", must conform to the pattern #{pattern}.")
+      end
+
       if @b_apikey_isactive.nil?
         invalid_properties.push('invalid value for "b_apikey_isactive", b_apikey_isactive cannot be nil.')
       end
@@ -237,6 +242,7 @@ module EzmaxApi
       return false if !@fki_ezmaxpartnerproductstage_id.nil? && @fki_ezmaxpartnerproductstage_id < 0
       return false if @obj_apikey_description.nil?
       return false if @obj_contact_name.nil?
+      return false if !@s_apikey_secret.nil? && @s_apikey_secret !~ Regexp.new(/^[0-9a-fA-F]{1,32}$/)
       return false if @b_apikey_isactive.nil?
       return false if @obj_audit.nil?
       true
@@ -306,6 +312,21 @@ module EzmaxApi
       end
 
       @obj_contact_name = obj_contact_name
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] s_apikey_secret Value to be assigned
+    def s_apikey_secret=(s_apikey_secret)
+      if s_apikey_secret.nil?
+        fail ArgumentError, 's_apikey_secret cannot be nil'
+      end
+
+      pattern = Regexp.new(/^[0-9a-fA-F]{1,32}$/)
+      if s_apikey_secret !~ pattern
+        fail ArgumentError, "invalid value for \"s_apikey_secret\", must conform to the pattern #{pattern}."
+      end
+
+      @s_apikey_secret = s_apikey_secret
     end
 
     # Custom attribute writer method with validation

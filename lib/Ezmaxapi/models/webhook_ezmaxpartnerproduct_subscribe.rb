@@ -25,8 +25,10 @@ module EzmaxApi
 
     attr_accessor :s_external_id
 
+    # The Apikey for the API key.  This will be hidden if we are not creating or regenerating the Apikey.
     attr_accessor :s_apikey_apikey
 
+    # The secret of the Apikey
     attr_accessor :s_apikey_secret
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -169,6 +171,11 @@ module EzmaxApi
         invalid_properties.push('invalid value for "s_apikey_secret", s_apikey_secret cannot be nil.')
       end
 
+      pattern = Regexp.new(/^[0-9a-fA-F]{1,32}$/)
+      if @s_apikey_secret !~ pattern
+        invalid_properties.push("invalid value for \"s_apikey_secret\", must conform to the pattern #{pattern}.")
+      end
+
       invalid_properties
     end
 
@@ -182,6 +189,7 @@ module EzmaxApi
       return false if !@s_external_id.nil? && @s_external_id !~ Regexp.new(/^.{0,128}$/)
       return false if @s_apikey_apikey.nil?
       return false if @s_apikey_secret.nil?
+      return false if @s_apikey_secret !~ Regexp.new(/^[0-9a-fA-F]{1,32}$/)
       true
     end
 
@@ -245,6 +253,11 @@ module EzmaxApi
     def s_apikey_secret=(s_apikey_secret)
       if s_apikey_secret.nil?
         fail ArgumentError, 's_apikey_secret cannot be nil'
+      end
+
+      pattern = Regexp.new(/^[0-9a-fA-F]{1,32}$/)
+      if s_apikey_secret !~ pattern
+        fail ArgumentError, "invalid value for \"s_apikey_secret\", must conform to the pattern #{pattern}."
       end
 
       @s_apikey_secret = s_apikey_secret

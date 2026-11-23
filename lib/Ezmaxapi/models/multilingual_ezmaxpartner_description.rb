@@ -94,6 +94,16 @@ module EzmaxApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      pattern = Regexp.new(/^[\s\S]{0,65535}$/)
+      if !@s_ezmaxpartner_description1.nil? && @s_ezmaxpartner_description1 !~ pattern
+        invalid_properties.push("invalid value for \"s_ezmaxpartner_description1\", must conform to the pattern #{pattern}.")
+      end
+
+      pattern = Regexp.new(/^[\s\S]{0,65535}$/)
+      if !@s_ezmaxpartner_description2.nil? && @s_ezmaxpartner_description2 !~ pattern
+        invalid_properties.push("invalid value for \"s_ezmaxpartner_description2\", must conform to the pattern #{pattern}.")
+      end
+
       invalid_properties
     end
 
@@ -101,7 +111,39 @@ module EzmaxApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@s_ezmaxpartner_description1.nil? && @s_ezmaxpartner_description1 !~ Regexp.new(/^[\s\S]{0,65535}$/)
+      return false if !@s_ezmaxpartner_description2.nil? && @s_ezmaxpartner_description2 !~ Regexp.new(/^[\s\S]{0,65535}$/)
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] s_ezmaxpartner_description1 Value to be assigned
+    def s_ezmaxpartner_description1=(s_ezmaxpartner_description1)
+      if s_ezmaxpartner_description1.nil?
+        fail ArgumentError, 's_ezmaxpartner_description1 cannot be nil'
+      end
+
+      pattern = Regexp.new(/^[\s\S]{0,65535}$/)
+      if s_ezmaxpartner_description1 !~ pattern
+        fail ArgumentError, "invalid value for \"s_ezmaxpartner_description1\", must conform to the pattern #{pattern}."
+      end
+
+      @s_ezmaxpartner_description1 = s_ezmaxpartner_description1
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] s_ezmaxpartner_description2 Value to be assigned
+    def s_ezmaxpartner_description2=(s_ezmaxpartner_description2)
+      if s_ezmaxpartner_description2.nil?
+        fail ArgumentError, 's_ezmaxpartner_description2 cannot be nil'
+      end
+
+      pattern = Regexp.new(/^[\s\S]{0,65535}$/)
+      if s_ezmaxpartner_description2 !~ pattern
+        fail ArgumentError, "invalid value for \"s_ezmaxpartner_description2\", must conform to the pattern #{pattern}."
+      end
+
+      @s_ezmaxpartner_description2 = s_ezmaxpartner_description2
     end
 
     # Checks equality by comparing each attribute.

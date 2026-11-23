@@ -8,6 +8,7 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**discussion_create_object_v1**](ObjectDiscussionApi.md#discussion_create_object_v1) | **POST** /1/object/discussion | Create a new Discussion |
 | [**discussion_delete_object_v1**](ObjectDiscussionApi.md#discussion_delete_object_v1) | **DELETE** /1/object/discussion/{pkiDiscussionID} | Delete an existing Discussion |
 | [**discussion_get_object_v2**](ObjectDiscussionApi.md#discussion_get_object_v2) | **GET** /2/object/discussion/{pkiDiscussionID} | Retrieve an existing Discussion |
+| [**discussion_improve_message_v1**](ObjectDiscussionApi.md#discussion_improve_message_v1) | **POST** /1/object/discussion/improveMessage | Improve a message using the AI |
 | [**discussion_patch_object_v1**](ObjectDiscussionApi.md#discussion_patch_object_v1) | **PATCH** /1/object/discussion/{pkiDiscussionID} | Patch an existing Discussion |
 | [**discussion_update_discussionreadstatus_v1**](ObjectDiscussionApi.md#discussion_update_discussionreadstatus_v1) | **POST** /1/object/discussion/{pkiDiscussionID}/updateDiscussionreadstatus | Update the read status of the discussion |
 
@@ -293,6 +294,77 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## discussion_improve_message_v1
+
+> <DiscussionImproveMessageV1Response> discussion_improve_message_v1(discussion_improve_message_v1_request)
+
+Improve a message using the AI
+
+Improve a message using the AI.
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDiscussionApi.new
+discussion_improve_message_v1_request = EzmaxApi::DiscussionImproveMessageV1Request.new({e_discussion_robot: EzmaxApi::FieldEDiscussionRobot::ADVANCED, t_discussion_message: 'Hello, this is an example of content in a message'}) # DiscussionImproveMessageV1Request | 
+
+begin
+  # Improve a message using the AI
+  result = api_instance.discussion_improve_message_v1(discussion_improve_message_v1_request)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDiscussionApi->discussion_improve_message_v1: #{e}"
+end
+```
+
+#### Using the discussion_improve_message_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DiscussionImproveMessageV1Response>, Integer, Hash)> discussion_improve_message_v1_with_http_info(discussion_improve_message_v1_request)
+
+```ruby
+begin
+  # Improve a message using the AI
+  data, status_code, headers = api_instance.discussion_improve_message_v1_with_http_info(discussion_improve_message_v1_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DiscussionImproveMessageV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDiscussionApi->discussion_improve_message_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **discussion_improve_message_v1_request** | [**DiscussionImproveMessageV1Request**](DiscussionImproveMessageV1Request.md) |  |  |
+
+### Return type
+
+[**DiscussionImproveMessageV1Response**](DiscussionImproveMessageV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
