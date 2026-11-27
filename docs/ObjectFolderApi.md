@@ -10,7 +10,9 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**folder_get_communication_list_v1**](ObjectFolderApi.md#folder_get_communication_list_v1) | **GET** /1/object/folder/{pkiFolderID}/getCommunicationList | Retrieve Communication list |
 | [**folder_get_communicationrecipients_v1**](ObjectFolderApi.md#folder_get_communicationrecipients_v1) | **GET** /1/object/folder/{pkiFolderID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**folder_get_communicationsenders_v1**](ObjectFolderApi.md#folder_get_communicationsenders_v1) | **GET** /1/object/folder/{pkiFolderID}/getCommunicationsenders | Retrieve Communication senders |
+| [**folder_get_documenttypechecklist_v1**](ObjectFolderApi.md#folder_get_documenttypechecklist_v1) | **GET** /1/object/folder/{pkiFolderID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**folder_import_into_edmv1**](ObjectFolderApi.md#folder_import_into_edmv1) | **POST** /1/object/folder/{pkiFolderID}/importIntoEDM | Import attachments into the Folder |
+| [**folder_sync_documenttypechecklist_v1**](ObjectFolderApi.md#folder_sync_documenttypechecklist_v1) | **POST** /1/object/folder/{pkiFolderID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## folder_batch_download_v1
@@ -429,6 +431,75 @@ end
 - **Accept**: application/json
 
 
+## folder_get_documenttypechecklist_v1
+
+> <FolderGetDocumenttypechecklistV1Response> folder_get_documenttypechecklist_v1(pki_folder_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectFolderApi.new
+pki_folder_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.folder_get_documenttypechecklist_v1(pki_folder_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectFolderApi->folder_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the folder_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<FolderGetDocumenttypechecklistV1Response>, Integer, Hash)> folder_get_documenttypechecklist_v1_with_http_info(pki_folder_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.folder_get_documenttypechecklist_v1_with_http_info(pki_folder_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <FolderGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectFolderApi->folder_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_folder_id** | **Integer** |  |  |
+
+### Return type
+
+[**FolderGetDocumenttypechecklistV1Response**](FolderGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## folder_import_into_edmv1
 
 > <FolderImportIntoEDMV1Response> folder_import_into_edmv1(pki_folder_id, folder_import_into_edmv1_request)
@@ -489,6 +560,79 @@ end
 ### Return type
 
 [**FolderImportIntoEDMV1Response**](FolderImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## folder_sync_documenttypechecklist_v1
+
+> <FolderSyncDocumenttypechecklistV1Response> folder_sync_documenttypechecklist_v1(pki_folder_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectFolderApi.new
+pki_folder_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.folder_sync_documenttypechecklist_v1(pki_folder_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectFolderApi->folder_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the folder_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<FolderSyncDocumenttypechecklistV1Response>, Integer, Hash)> folder_sync_documenttypechecklist_v1_with_http_info(pki_folder_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.folder_sync_documenttypechecklist_v1_with_http_info(pki_folder_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <FolderSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectFolderApi->folder_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_folder_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**FolderSyncDocumenttypechecklistV1Response**](FolderSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

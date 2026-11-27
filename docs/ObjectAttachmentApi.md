@@ -20,7 +20,7 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 
 Delete an existing attachment
 
-Te endpoint allows to delete an attachment.
+The endpoint allows to delete an attachment.
 
 ### Examples
 
@@ -312,7 +312,7 @@ end
 
 Restore a deleted attachment
 
-The endpoints allows to restore a previously deleted attachment.
+The endpoint allows to restore a previously deleted attachment.
 
 ### Examples
 
@@ -385,7 +385,7 @@ end
 
 Change attachment document type
 
-The endpoint allows to change the checklist document type for an attachment.
+The endpoint allows to change the document type for an attachment.
 
 ### Examples
 

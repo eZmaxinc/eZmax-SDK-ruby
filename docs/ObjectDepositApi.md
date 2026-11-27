@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**deposit_get_communication_list_v1**](ObjectDepositApi.md#deposit_get_communication_list_v1) | **GET** /1/object/deposit/{pkiDepositID}/getCommunicationList | Retrieve Communication list |
 | [**deposit_get_communicationrecipients_v1**](ObjectDepositApi.md#deposit_get_communicationrecipients_v1) | **GET** /1/object/deposit/{pkiDepositID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**deposit_get_communicationsenders_v1**](ObjectDepositApi.md#deposit_get_communicationsenders_v1) | **GET** /1/object/deposit/{pkiDepositID}/getCommunicationsenders | Retrieve Communication senders |
+| [**deposit_get_documenttypechecklist_v1**](ObjectDepositApi.md#deposit_get_documenttypechecklist_v1) | **GET** /1/object/deposit/{pkiDepositID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**deposit_get_list_v1**](ObjectDepositApi.md#deposit_get_list_v1) | **GET** /1/object/deposit/getList | Retrieve Deposit list |
 | [**deposit_import_into_edmv1**](ObjectDepositApi.md#deposit_import_into_edmv1) | **POST** /1/object/deposit/{pkiDepositID}/importIntoEDM | Import attachments into the Deposit |
+| [**deposit_sync_documenttypechecklist_v1**](ObjectDepositApi.md#deposit_sync_documenttypechecklist_v1) | **POST** /1/object/deposit/{pkiDepositID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## deposit_batch_download_v1
@@ -430,6 +432,75 @@ end
 - **Accept**: application/json
 
 
+## deposit_get_documenttypechecklist_v1
+
+> <DepositGetDocumenttypechecklistV1Response> deposit_get_documenttypechecklist_v1(pki_deposit_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDepositApi.new
+pki_deposit_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.deposit_get_documenttypechecklist_v1(pki_deposit_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDepositApi->deposit_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the deposit_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DepositGetDocumenttypechecklistV1Response>, Integer, Hash)> deposit_get_documenttypechecklist_v1_with_http_info(pki_deposit_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.deposit_get_documenttypechecklist_v1_with_http_info(pki_deposit_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DepositGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDepositApi->deposit_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_deposit_id** | **Integer** |  |  |
+
+### Return type
+
+[**DepositGetDocumenttypechecklistV1Response**](DepositGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## deposit_get_list_v1
 
 > <DepositGetListV1Response> deposit_get_list_v1(opts)
@@ -571,6 +642,79 @@ end
 ### Return type
 
 [**DepositImportIntoEDMV1Response**](DepositImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## deposit_sync_documenttypechecklist_v1
+
+> <DepositSyncDocumenttypechecklistV1Response> deposit_sync_documenttypechecklist_v1(pki_deposit_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDepositApi.new
+pki_deposit_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.deposit_sync_documenttypechecklist_v1(pki_deposit_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDepositApi->deposit_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the deposit_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DepositSyncDocumenttypechecklistV1Response>, Integer, Hash)> deposit_sync_documenttypechecklist_v1_with_http_info(pki_deposit_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.deposit_sync_documenttypechecklist_v1_with_http_info(pki_deposit_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DepositSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDepositApi->deposit_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_deposit_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**DepositSyncDocumenttypechecklistV1Response**](DepositSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

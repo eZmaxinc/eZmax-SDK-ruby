@@ -303,7 +303,7 @@ end
 
 Improve a message using the AI
 
-Improve a message using the AI.
+The endpoint allows to improve a discussion message using the AI.
 
 ### Examples
 
@@ -319,7 +319,7 @@ EzmaxApi.configure do |config|
 end
 
 api_instance = EzmaxApi::ObjectDiscussionApi.new
-discussion_improve_message_v1_request = EzmaxApi::DiscussionImproveMessageV1Request.new({e_discussion_robot: EzmaxApi::FieldEDiscussionRobot::ADVANCED, t_discussion_message: 'Hello, this is an example of content in a message'}) # DiscussionImproveMessageV1Request | 
+discussion_improve_message_v1_request = EzmaxApi::DiscussionImproveMessageV1Request.new({t_discussion_message: 'Hello, this is an example of content in a message'}) # DiscussionImproveMessageV1Request | 
 
 begin
   # Improve a message using the AI

@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**inscriptiontemp_get_communication_list_v1**](ObjectInscriptiontempApi.md#inscriptiontemp_get_communication_list_v1) | **GET** /1/object/inscriptiontemp/{pkiInscriptiontempID}/getCommunicationList | Retrieve Communication list |
 | [**inscriptiontemp_get_communicationrecipients_v1**](ObjectInscriptiontempApi.md#inscriptiontemp_get_communicationrecipients_v1) | **GET** /1/object/inscriptiontemp/{pkiInscriptiontempID}/getCommunicationrecipients | Retrieve Inscriptiontemp&#39;s Communicationrecipient |
 | [**inscriptiontemp_get_communicationsenders_v1**](ObjectInscriptiontempApi.md#inscriptiontemp_get_communicationsenders_v1) | **GET** /1/object/inscriptiontemp/{pkiInscriptiontempID}/getCommunicationsenders | Retrieve Inscriptiontemp&#39;s Communicationsender |
+| [**inscriptiontemp_get_documenttypechecklist_v1**](ObjectInscriptiontempApi.md#inscriptiontemp_get_documenttypechecklist_v1) | **GET** /1/object/inscriptiontemp/{pkiInscriptiontempID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**inscriptiontemp_get_list_v1**](ObjectInscriptiontempApi.md#inscriptiontemp_get_list_v1) | **GET** /1/object/inscriptiontemp/getList | Retrieve Inscriptiontemp list |
 | [**inscriptiontemp_import_into_edmv1**](ObjectInscriptiontempApi.md#inscriptiontemp_import_into_edmv1) | **POST** /1/object/inscriptiontemp/{pkiInscriptiontempID}/importIntoEDM | Import attachments into the Inscriptiontemp |
+| [**inscriptiontemp_sync_documenttypechecklist_v1**](ObjectInscriptiontempApi.md#inscriptiontemp_sync_documenttypechecklist_v1) | **POST** /1/object/inscriptiontemp/{pkiInscriptiontempID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## inscriptiontemp_batch_download_v1
@@ -438,6 +440,75 @@ end
 - **Accept**: application/json
 
 
+## inscriptiontemp_get_documenttypechecklist_v1
+
+> <InscriptiontempGetDocumenttypechecklistV1Response> inscriptiontemp_get_documenttypechecklist_v1(pki_inscriptiontemp_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectInscriptiontempApi.new
+pki_inscriptiontemp_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.inscriptiontemp_get_documenttypechecklist_v1(pki_inscriptiontemp_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectInscriptiontempApi->inscriptiontemp_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the inscriptiontemp_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InscriptiontempGetDocumenttypechecklistV1Response>, Integer, Hash)> inscriptiontemp_get_documenttypechecklist_v1_with_http_info(pki_inscriptiontemp_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.inscriptiontemp_get_documenttypechecklist_v1_with_http_info(pki_inscriptiontemp_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InscriptiontempGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectInscriptiontempApi->inscriptiontemp_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_inscriptiontemp_id** | **Integer** |  |  |
+
+### Return type
+
+[**InscriptiontempGetDocumenttypechecklistV1Response**](InscriptiontempGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## inscriptiontemp_get_list_v1
 
 > <InscriptiontempGetListV1Response> inscriptiontemp_get_list_v1(opts)
@@ -581,6 +652,79 @@ end
 ### Return type
 
 [**InscriptiontempImportIntoEDMV1Response**](InscriptiontempImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## inscriptiontemp_sync_documenttypechecklist_v1
+
+> <InscriptiontempSyncDocumenttypechecklistV1Response> inscriptiontemp_sync_documenttypechecklist_v1(pki_inscriptiontemp_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectInscriptiontempApi.new
+pki_inscriptiontemp_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.inscriptiontemp_sync_documenttypechecklist_v1(pki_inscriptiontemp_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectInscriptiontempApi->inscriptiontemp_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the inscriptiontemp_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InscriptiontempSyncDocumenttypechecklistV1Response>, Integer, Hash)> inscriptiontemp_sync_documenttypechecklist_v1_with_http_info(pki_inscriptiontemp_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.inscriptiontemp_sync_documenttypechecklist_v1_with_http_info(pki_inscriptiontemp_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InscriptiontempSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectInscriptiontempApi->inscriptiontemp_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_inscriptiontemp_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**InscriptiontempSyncDocumenttypechecklistV1Response**](InscriptiontempSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

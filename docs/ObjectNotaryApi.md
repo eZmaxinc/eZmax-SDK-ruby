@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**notary_get_communication_list_v1**](ObjectNotaryApi.md#notary_get_communication_list_v1) | **GET** /1/object/notary/{pkiNotaryID}/getCommunicationList | Retrieve Communication list |
 | [**notary_get_communicationrecipients_v1**](ObjectNotaryApi.md#notary_get_communicationrecipients_v1) | **GET** /1/object/notary/{pkiNotaryID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**notary_get_communicationsenders_v1**](ObjectNotaryApi.md#notary_get_communicationsenders_v1) | **GET** /1/object/notary/{pkiNotaryID}/getCommunicationsenders | Retrieve Communication senders |
+| [**notary_get_documenttypechecklist_v1**](ObjectNotaryApi.md#notary_get_documenttypechecklist_v1) | **GET** /1/object/notary/{pkiNotaryID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**notary_get_list_v1**](ObjectNotaryApi.md#notary_get_list_v1) | **GET** /1/object/notary/getList | Retrieve Notary list |
 | [**notary_import_into_edmv1**](ObjectNotaryApi.md#notary_import_into_edmv1) | **POST** /1/object/notary/{pkiNotaryID}/importIntoEDM | Import attachments into the Notary |
+| [**notary_sync_documenttypechecklist_v1**](ObjectNotaryApi.md#notary_sync_documenttypechecklist_v1) | **POST** /1/object/notary/{pkiNotaryID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## notary_batch_download_v1
@@ -430,6 +432,75 @@ end
 - **Accept**: application/json
 
 
+## notary_get_documenttypechecklist_v1
+
+> <NotaryGetDocumenttypechecklistV1Response> notary_get_documenttypechecklist_v1(pki_notary_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectNotaryApi.new
+pki_notary_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.notary_get_documenttypechecklist_v1(pki_notary_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectNotaryApi->notary_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the notary_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<NotaryGetDocumenttypechecklistV1Response>, Integer, Hash)> notary_get_documenttypechecklist_v1_with_http_info(pki_notary_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.notary_get_documenttypechecklist_v1_with_http_info(pki_notary_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <NotaryGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectNotaryApi->notary_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_notary_id** | **Integer** |  |  |
+
+### Return type
+
+[**NotaryGetDocumenttypechecklistV1Response**](NotaryGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## notary_get_list_v1
 
 > <NotaryGetListV1Response> notary_get_list_v1(opts)
@@ -571,6 +642,79 @@ end
 ### Return type
 
 [**NotaryImportIntoEDMV1Response**](NotaryImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## notary_sync_documenttypechecklist_v1
+
+> <NotarySyncDocumenttypechecklistV1Response> notary_sync_documenttypechecklist_v1(pki_notary_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectNotaryApi.new
+pki_notary_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.notary_sync_documenttypechecklist_v1(pki_notary_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectNotaryApi->notary_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the notary_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<NotarySyncDocumenttypechecklistV1Response>, Integer, Hash)> notary_sync_documenttypechecklist_v1_with_http_info(pki_notary_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.notary_sync_documenttypechecklist_v1_with_http_info(pki_notary_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <NotarySyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectNotaryApi->notary_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_notary_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**NotarySyncDocumenttypechecklistV1Response**](NotarySyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

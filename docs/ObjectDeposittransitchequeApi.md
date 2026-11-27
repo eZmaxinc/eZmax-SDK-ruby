@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**deposittransitcheque_get_communication_list_v1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_get_communication_list_v1) | **GET** /1/object/deposittransitcheque/{pkiDeposittransitchequeID}/getCommunicationList | Retrieve Communication list |
 | [**deposittransitcheque_get_communicationrecipients_v1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_get_communicationrecipients_v1) | **GET** /1/object/deposittransitcheque/{pkiDeposittransitchequeID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**deposittransitcheque_get_communicationsenders_v1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_get_communicationsenders_v1) | **GET** /1/object/deposittransitcheque/{pkiDeposittransitchequeID}/getCommunicationsenders | Retrieve Communication senders |
+| [**deposittransitcheque_get_documenttypechecklist_v1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_get_documenttypechecklist_v1) | **GET** /1/object/deposittransitcheque/{pkiDeposittransitchequeID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**deposittransitcheque_get_list_v1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_get_list_v1) | **GET** /1/object/deposittransitcheque/getList | Retrieve Deposittransitcheque list |
 | [**deposittransitcheque_import_into_edmv1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_import_into_edmv1) | **POST** /1/object/deposittransitcheque/{pkiDeposittransitchequeID}/importIntoEDM | Import attachments into the Deposittransitcheque |
+| [**deposittransitcheque_sync_documenttypechecklist_v1**](ObjectDeposittransitchequeApi.md#deposittransitcheque_sync_documenttypechecklist_v1) | **POST** /1/object/deposittransitcheque/{pkiDeposittransitchequeID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## deposittransitcheque_batch_download_v1
@@ -430,6 +432,75 @@ end
 - **Accept**: application/json
 
 
+## deposittransitcheque_get_documenttypechecklist_v1
+
+> <DeposittransitchequeGetDocumenttypechecklistV1Response> deposittransitcheque_get_documenttypechecklist_v1(pki_deposittransitcheque_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDeposittransitchequeApi.new
+pki_deposittransitcheque_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.deposittransitcheque_get_documenttypechecklist_v1(pki_deposittransitcheque_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDeposittransitchequeApi->deposittransitcheque_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the deposittransitcheque_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeposittransitchequeGetDocumenttypechecklistV1Response>, Integer, Hash)> deposittransitcheque_get_documenttypechecklist_v1_with_http_info(pki_deposittransitcheque_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.deposittransitcheque_get_documenttypechecklist_v1_with_http_info(pki_deposittransitcheque_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeposittransitchequeGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDeposittransitchequeApi->deposittransitcheque_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_deposittransitcheque_id** | **Integer** |  |  |
+
+### Return type
+
+[**DeposittransitchequeGetDocumenttypechecklistV1Response**](DeposittransitchequeGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## deposittransitcheque_get_list_v1
 
 > <DeposittransitchequeGetListV1Response> deposittransitcheque_get_list_v1(opts)
@@ -571,6 +642,79 @@ end
 ### Return type
 
 [**DeposittransitchequeImportIntoEDMV1Response**](DeposittransitchequeImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## deposittransitcheque_sync_documenttypechecklist_v1
+
+> <DeposittransitchequeSyncDocumenttypechecklistV1Response> deposittransitcheque_sync_documenttypechecklist_v1(pki_deposittransitcheque_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDeposittransitchequeApi.new
+pki_deposittransitcheque_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.deposittransitcheque_sync_documenttypechecklist_v1(pki_deposittransitcheque_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDeposittransitchequeApi->deposittransitcheque_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the deposittransitcheque_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeposittransitchequeSyncDocumenttypechecklistV1Response>, Integer, Hash)> deposittransitcheque_sync_documenttypechecklist_v1_with_http_info(pki_deposittransitcheque_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.deposittransitcheque_sync_documenttypechecklist_v1_with_http_info(pki_deposittransitcheque_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeposittransitchequeSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDeposittransitchequeApi->deposittransitcheque_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_deposittransitcheque_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**DeposittransitchequeSyncDocumenttypechecklistV1Response**](DeposittransitchequeSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

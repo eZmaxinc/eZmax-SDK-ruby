@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**buyercontract_get_communication_list_v1**](ObjectBuyercontractApi.md#buyercontract_get_communication_list_v1) | **GET** /1/object/buyercontract/{pkiBuyercontractID}/getCommunicationList | Retrieve Communication list |
 | [**buyercontract_get_communicationrecipients_v1**](ObjectBuyercontractApi.md#buyercontract_get_communicationrecipients_v1) | **GET** /1/object/buyercontract/{pkiBuyercontractID}/getCommunicationrecipients | Retrieve Buyercontract&#39;s Communicationrecipient |
 | [**buyercontract_get_communicationsenders_v1**](ObjectBuyercontractApi.md#buyercontract_get_communicationsenders_v1) | **GET** /1/object/buyercontract/{pkiBuyercontractID}/getCommunicationsenders | Retrieve Buyercontract&#39;s Communicationsender |
+| [**buyercontract_get_documenttypechecklist_v1**](ObjectBuyercontractApi.md#buyercontract_get_documenttypechecklist_v1) | **GET** /1/object/buyercontract/{pkiBuyercontractID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**buyercontract_get_list_v1**](ObjectBuyercontractApi.md#buyercontract_get_list_v1) | **GET** /1/object/buyercontract/getList | Retrieve Buyercontract list |
 | [**buyercontract_import_into_edmv1**](ObjectBuyercontractApi.md#buyercontract_import_into_edmv1) | **POST** /1/object/buyercontract/{pkiBuyercontractID}/importIntoEDM | Import attachments into the Buyercontract |
+| [**buyercontract_sync_documenttypechecklist_v1**](ObjectBuyercontractApi.md#buyercontract_sync_documenttypechecklist_v1) | **POST** /1/object/buyercontract/{pkiBuyercontractID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## buyercontract_batch_download_v1
@@ -438,6 +440,75 @@ end
 - **Accept**: application/json
 
 
+## buyercontract_get_documenttypechecklist_v1
+
+> <BuyercontractGetDocumenttypechecklistV1Response> buyercontract_get_documenttypechecklist_v1(pki_buyercontract_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectBuyercontractApi.new
+pki_buyercontract_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.buyercontract_get_documenttypechecklist_v1(pki_buyercontract_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectBuyercontractApi->buyercontract_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the buyercontract_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<BuyercontractGetDocumenttypechecklistV1Response>, Integer, Hash)> buyercontract_get_documenttypechecklist_v1_with_http_info(pki_buyercontract_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.buyercontract_get_documenttypechecklist_v1_with_http_info(pki_buyercontract_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <BuyercontractGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectBuyercontractApi->buyercontract_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_buyercontract_id** | **Integer** |  |  |
+
+### Return type
+
+[**BuyercontractGetDocumenttypechecklistV1Response**](BuyercontractGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## buyercontract_get_list_v1
 
 > <BuyercontractGetListV1Response> buyercontract_get_list_v1(opts)
@@ -581,6 +652,79 @@ end
 ### Return type
 
 [**BuyercontractImportIntoEDMV1Response**](BuyercontractImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## buyercontract_sync_documenttypechecklist_v1
+
+> <BuyercontractSyncDocumenttypechecklistV1Response> buyercontract_sync_documenttypechecklist_v1(pki_buyercontract_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectBuyercontractApi.new
+pki_buyercontract_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.buyercontract_sync_documenttypechecklist_v1(pki_buyercontract_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectBuyercontractApi->buyercontract_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the buyercontract_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<BuyercontractSyncDocumenttypechecklistV1Response>, Integer, Hash)> buyercontract_sync_documenttypechecklist_v1_with_http_info(pki_buyercontract_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.buyercontract_sync_documenttypechecklist_v1_with_http_info(pki_buyercontract_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <BuyercontractSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectBuyercontractApi->buyercontract_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_buyercontract_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**BuyercontractSyncDocumenttypechecklistV1Response**](BuyercontractSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

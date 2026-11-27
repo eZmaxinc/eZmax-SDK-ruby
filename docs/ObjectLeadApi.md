@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**lead_get_communication_list_v1**](ObjectLeadApi.md#lead_get_communication_list_v1) | **GET** /1/object/lead/{pkiLeadID}/getCommunicationList | Retrieve Communication list |
 | [**lead_get_communicationrecipients_v1**](ObjectLeadApi.md#lead_get_communicationrecipients_v1) | **GET** /1/object/lead/{pkiLeadID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**lead_get_communicationsenders_v1**](ObjectLeadApi.md#lead_get_communicationsenders_v1) | **GET** /1/object/lead/{pkiLeadID}/getCommunicationsenders | Retrieve Communication senders |
+| [**lead_get_documenttypechecklist_v1**](ObjectLeadApi.md#lead_get_documenttypechecklist_v1) | **GET** /1/object/lead/{pkiLeadID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**lead_get_list_v1**](ObjectLeadApi.md#lead_get_list_v1) | **GET** /1/object/lead/getList | Retrieve Lead list |
 | [**lead_import_into_edmv1**](ObjectLeadApi.md#lead_import_into_edmv1) | **POST** /1/object/lead/{pkiLeadID}/importIntoEDM | Import attachments into the Lead |
+| [**lead_sync_documenttypechecklist_v1**](ObjectLeadApi.md#lead_sync_documenttypechecklist_v1) | **POST** /1/object/lead/{pkiLeadID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## lead_batch_download_v1
@@ -430,6 +432,75 @@ end
 - **Accept**: application/json
 
 
+## lead_get_documenttypechecklist_v1
+
+> <LeadGetDocumenttypechecklistV1Response> lead_get_documenttypechecklist_v1(pki_lead_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectLeadApi.new
+pki_lead_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.lead_get_documenttypechecklist_v1(pki_lead_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectLeadApi->lead_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the lead_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LeadGetDocumenttypechecklistV1Response>, Integer, Hash)> lead_get_documenttypechecklist_v1_with_http_info(pki_lead_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.lead_get_documenttypechecklist_v1_with_http_info(pki_lead_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LeadGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectLeadApi->lead_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_lead_id** | **Integer** |  |  |
+
+### Return type
+
+[**LeadGetDocumenttypechecklistV1Response**](LeadGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## lead_get_list_v1
 
 > <LeadGetListV1Response> lead_get_list_v1(opts)
@@ -573,6 +644,79 @@ end
 ### Return type
 
 [**LeadImportIntoEDMV1Response**](LeadImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## lead_sync_documenttypechecklist_v1
+
+> <LeadSyncDocumenttypechecklistV1Response> lead_sync_documenttypechecklist_v1(pki_lead_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectLeadApi.new
+pki_lead_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.lead_sync_documenttypechecklist_v1(pki_lead_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectLeadApi->lead_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the lead_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LeadSyncDocumenttypechecklistV1Response>, Integer, Hash)> lead_sync_documenttypechecklist_v1_with_http_info(pki_lead_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.lead_sync_documenttypechecklist_v1_with_http_info(pki_lead_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LeadSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectLeadApi->lead_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_lead_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**LeadSyncDocumenttypechecklistV1Response**](LeadSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

@@ -10,8 +10,10 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**disclosure_get_communication_list_v1**](ObjectDisclosureApi.md#disclosure_get_communication_list_v1) | **GET** /1/object/disclosure/{pkiDisclosureID}/getCommunicationList | Retrieve Communication list |
 | [**disclosure_get_communicationrecipients_v1**](ObjectDisclosureApi.md#disclosure_get_communicationrecipients_v1) | **GET** /1/object/disclosure/{pkiDisclosureID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**disclosure_get_communicationsenders_v1**](ObjectDisclosureApi.md#disclosure_get_communicationsenders_v1) | **GET** /1/object/disclosure/{pkiDisclosureID}/getCommunicationsenders | Retrieve Communication senders |
+| [**disclosure_get_documenttypechecklist_v1**](ObjectDisclosureApi.md#disclosure_get_documenttypechecklist_v1) | **GET** /1/object/disclosure/{pkiDisclosureID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**disclosure_get_list_v1**](ObjectDisclosureApi.md#disclosure_get_list_v1) | **GET** /1/object/disclosure/getList | Retrieve Disclosure list |
 | [**disclosure_import_into_edmv1**](ObjectDisclosureApi.md#disclosure_import_into_edmv1) | **POST** /1/object/disclosure/{pkiDisclosureID}/importIntoEDM | Import attachments into the Disclosure |
+| [**disclosure_sync_documenttypechecklist_v1**](ObjectDisclosureApi.md#disclosure_sync_documenttypechecklist_v1) | **POST** /1/object/disclosure/{pkiDisclosureID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## disclosure_batch_download_v1
@@ -430,6 +432,75 @@ end
 - **Accept**: application/json
 
 
+## disclosure_get_documenttypechecklist_v1
+
+> <DisclosureGetDocumenttypechecklistV1Response> disclosure_get_documenttypechecklist_v1(pki_disclosure_id)
+
+Retrieve Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDisclosureApi.new
+pki_disclosure_id = 56 # Integer | 
+
+begin
+  # Retrieve Document type checklist
+  result = api_instance.disclosure_get_documenttypechecklist_v1(pki_disclosure_id)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDisclosureApi->disclosure_get_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the disclosure_get_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DisclosureGetDocumenttypechecklistV1Response>, Integer, Hash)> disclosure_get_documenttypechecklist_v1_with_http_info(pki_disclosure_id)
+
+```ruby
+begin
+  # Retrieve Document type checklist
+  data, status_code, headers = api_instance.disclosure_get_documenttypechecklist_v1_with_http_info(pki_disclosure_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DisclosureGetDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDisclosureApi->disclosure_get_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_disclosure_id** | **Integer** |  |  |
+
+### Return type
+
+[**DisclosureGetDocumenttypechecklistV1Response**](DisclosureGetDocumenttypechecklistV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## disclosure_get_list_v1
 
 > <DisclosureGetListV1Response> disclosure_get_list_v1(opts)
@@ -571,6 +642,79 @@ end
 ### Return type
 
 [**DisclosureImportIntoEDMV1Response**](DisclosureImportIntoEDMV1Response.md)
+
+### Authorization
+
+[Authorization](../README.md#Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## disclosure_sync_documenttypechecklist_v1
+
+> <DisclosureSyncDocumenttypechecklistV1Response> disclosure_sync_documenttypechecklist_v1(pki_disclosure_id, opts)
+
+Synchronize Document type checklist
+
+### Examples
+
+```ruby
+require 'time'
+require 'Ezmaxapi'
+# setup authorization
+EzmaxApi.configure do |config|
+  # Configure API key authorization: Authorization
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = EzmaxApi::ObjectDisclosureApi.new
+pki_disclosure_id = 56 # Integer | 
+opts = {
+  body: { ... } # Object | 
+}
+
+begin
+  # Synchronize Document type checklist
+  result = api_instance.disclosure_sync_documenttypechecklist_v1(pki_disclosure_id, opts)
+  p result
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDisclosureApi->disclosure_sync_documenttypechecklist_v1: #{e}"
+end
+```
+
+#### Using the disclosure_sync_documenttypechecklist_v1_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DisclosureSyncDocumenttypechecklistV1Response>, Integer, Hash)> disclosure_sync_documenttypechecklist_v1_with_http_info(pki_disclosure_id, opts)
+
+```ruby
+begin
+  # Synchronize Document type checklist
+  data, status_code, headers = api_instance.disclosure_sync_documenttypechecklist_v1_with_http_info(pki_disclosure_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DisclosureSyncDocumenttypechecklistV1Response>
+rescue EzmaxApi::ApiError => e
+  puts "Error when calling ObjectDisclosureApi->disclosure_sync_documenttypechecklist_v1_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pki_disclosure_id** | **Integer** |  |  |
+| **body** | **Object** |  | [optional] |
+
+### Return type
+
+[**DisclosureSyncDocumenttypechecklistV1Response**](DisclosureSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

@@ -7,20 +7,19 @@
 | **pki_documenttype_id** | **Integer** | The unique ID of the Documenttype |  |
 | **obj_documenttype_name** | [**MultilingualDocumenttypeName**](MultilingualDocumenttypeName.md) |  |  |
 | **e_documenttype_step** | [**ComputedEDocumenttypeStep**](ComputedEDocumenttypeStep.md) |  |  |
-| **s_documenttype_defaultfilename** | **String** | The defaultfilename of the Documenttype |  |
-| **b_documenttype_showagent** | **Boolean** | Whether if it&#39;s an showagent |  |
+| **s_documenttype_defaultfilename** | **String** | The default filename for the document type |  |
+| **b_documenttype_showagent** | **Boolean** | Whether the document type should be shown to the agent |  |
 | **b_documenttype_isactive** | **Boolean** | Whether the documenttype is active or not |  |
-| **b_documenttype_isrequired** | **Boolean** | Whether if it&#39;s an isrequired |  |
-| **b_documenttype_sale** | **Boolean** | Whether if it&#39;s an sale | [optional] |
-| **b_documenttype_rental** | **Boolean** | Whether if it&#39;s an rental | [optional] |
-| **b_documenttype_reference** | **Boolean** | Whether if it&#39;s an reference | [optional] |
-| **b_documenttype_mortgagereference** | **Boolean** | Whether if it&#39;s an mortgagereference | [optional] |
-| **b_documenttype_evaluation** | **Boolean** | Whether if it&#39;s an evaluation | [optional] |
-| **b_documenttype_consultation** | **Boolean** | Whether if it&#39;s an consultation | [optional] |
-| **b_documenttype_otherservices** | **Boolean** | Whether if it&#39;s an otherservices | [optional] |
-| **b_documenttype_foreclosedsale** | **Boolean** | Whether if it&#39;s an foreclosedsale | [optional] |
-| **b_documenttype_commercialfunding** | **Boolean** | Whether if it&#39;s an commercialfunding | [optional] |
-| **b_documenttype_canafe** | **Boolean** | Whether if it&#39;s an canafe | [optional] |
+| **b_documenttype_sale** | **Boolean** | Whether the document type applies to sale transactions | [optional] |
+| **b_documenttype_rental** | **Boolean** | Whether the document type applies to rental transactions | [optional] |
+| **b_documenttype_reference** | **Boolean** | Whether the document type is a reference document | [optional] |
+| **b_documenttype_mortgagereference** | **Boolean** | Whether the document type is a mortgage reference | [optional] |
+| **b_documenttype_evaluation** | **Boolean** | Whether the document type applies to evaluation transactions | [optional] |
+| **b_documenttype_consultation** | **Boolean** | Whether the document type applies to consultation transactions | [optional] |
+| **b_documenttype_otherservices** | **Boolean** | Whether the document type applies to other services | [optional] |
+| **b_documenttype_foreclosedsale** | **Boolean** | Whether the document type applies to foreclosed sale transactions | [optional] |
+| **b_documenttype_commercialfunding** | **Boolean** | Whether the document type applies to commercial funding transactions | [optional] |
+| **b_documenttype_canafe** | **Boolean** | Whether the document type applies to Canafe transactions | [optional] |
 | **e_documenttype_ezcom** | [**FieldEDocumenttypeEzcom**](FieldEDocumenttypeEzcom.md) |  | [optional] |
 | **e_documenttype_privacydefault** | [**FieldEDocumenttypePrivacydefault**](FieldEDocumenttypePrivacydefault.md) |  | [optional] |
 | **e_documenttype_statusdefault** | [**FieldEDocumenttypeStatusdefault**](FieldEDocumenttypeStatusdefault.md) |  | [optional] |
@@ -42,7 +41,6 @@ instance = EzmaxApi::DocumenttypeResponseCompound.new(
   s_documenttype_defaultfilename: invoice.pdf,
   b_documenttype_showagent: true,
   b_documenttype_isactive: true,
-  b_documenttype_isrequired: true,
   b_documenttype_sale: true,
   b_documenttype_rental: true,
   b_documenttype_reference: true,

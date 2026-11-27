@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **a_pki_discussion_id** | **Array&lt;Integer&gt;** | An array of unique IDs representing the object that were requested to be created.  They are returned in the same order as the array containing the objects to be created that was sent in the request. |  |
+| **t_discussion_message** | **String** | The Message of the Discussion |  |
 
 ## Example
 
@@ -12,7 +12,7 @@
 require 'Ezmaxapi'
 
 instance = EzmaxApi::DiscussionImproveMessageV1ResponseMPayload.new(
-  a_pki_discussion_id: null
+  t_discussion_message: Hello, this is an example of content in a message
 )
 ```
 

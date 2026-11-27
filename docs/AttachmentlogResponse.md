@@ -9,7 +9,7 @@
 | **obj_user** | [**CustomUserNameResponse**](CustomUserNameResponse.md) |  |  |
 | **dt_attachmentlog_datetime** | **String** | The created date |  |
 | **e_attachmentlog_type** | [**FieldEAttachmentlogType**](FieldEAttachmentlogType.md) |  |  |
-| **s_attachmentlog_detail** | **String** | The additionnal detail | [optional] |
+| **s_attachmentlog_detail** | **String** | The additional detail for the Attachmentlog | [optional] |
 
 ## Example
 

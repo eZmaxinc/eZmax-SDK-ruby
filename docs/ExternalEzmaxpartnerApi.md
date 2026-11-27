@@ -4,16 +4,16 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**ezmaxpartner_subscribe_v1**](ExternalEzmaxpartnerApi.md#ezmaxpartner_subscribe_v1) | **POST** /1/external/ezmaxpartner/subscribe | Subscribe to an Ezmaxparnerproductstage |
+| [**ezmaxpartner_subscribe_v1**](ExternalEzmaxpartnerApi.md#ezmaxpartner_subscribe_v1) | **POST** /1/external/ezmaxpartner/subscribe | Subscribe to an Ezmaxpartnerproductstage |
 
 
 ## ezmaxpartner_subscribe_v1
 
 > <EzmaxpartnerSubscribeV1Response> ezmaxpartner_subscribe_v1(ezmaxpartner_subscribe_v1_request)
 
-Subscribe to an Ezmaxparnerproductstage
+Subscribe to an Ezmaxpartnerproductstage
 
-Subscribe to an Ezmaxparnerproductstage
+Subscribe to an Ezmaxpartnerproductstage
 
 ### Examples
 
@@ -32,7 +32,7 @@ api_instance = EzmaxApi::ExternalEzmaxpartnerApi.new
 ezmaxpartner_subscribe_v1_request = EzmaxApi::EzmaxpartnerSubscribeV1Request.new # EzmaxpartnerSubscribeV1Request | 
 
 begin
-  # Subscribe to an Ezmaxparnerproductstage
+  # Subscribe to an Ezmaxpartnerproductstage
   result = api_instance.ezmaxpartner_subscribe_v1(ezmaxpartner_subscribe_v1_request)
   p result
 rescue EzmaxApi::ApiError => e
@@ -48,7 +48,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Subscribe to an Ezmaxparnerproductstage
+  # Subscribe to an Ezmaxpartnerproductstage
   data, status_code, headers = api_instance.ezmaxpartner_subscribe_v1_with_http_info(ezmaxpartner_subscribe_v1_request)
   p status_code # => 2xx
   p headers # => { ... }

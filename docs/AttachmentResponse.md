@@ -46,7 +46,7 @@
 | **fki_tranqcontract_id** | **Integer** | The unique ID of the Tranqcontract | [optional] |
 | **fki_template_id** | **Integer** | The unique ID of the Template | [optional] |
 | **fki_documenttypechecklist_id** | **Integer** | The unique ID of the Documenttypechecklist | [optional] |
-| **s_documenttype_name_x** | **String** | The name of the Documenttype in the language of the requester | [optional] |
+| **s_documenttype_name_x** | **String** | The name of the document type in the requester&#39;s language | [optional] |
 | **fki_folder_id** | **Integer** | The unique ID of the Folder | [optional] |
 | **fki_rejectedoffertopurchase_id** | **Integer** | The unique ID of the Rejectedoffertopurchase | [optional] |
 | **fki_disclosure_id** | **Integer** | The unique ID of the Disclosure | [optional] |
@@ -62,8 +62,8 @@
 | **i_attachment_size** | **Integer** | The size of the Attachment |  |
 | **i_attachment_ed_mmoduleflag** | **Integer** | The edmmoduleflag of the Attachment | [optional] |
 | **s_attachment_md5** | **String** | The MD5 of the Attachment |  |
-| **b_attachment_deleted** | **Boolean** | Whether if it&#39;s deleted |  |
-| **b_attachment_valid** | **Boolean** | Whether if it&#39;s valid |  |
+| **b_attachment_deleted** | **Boolean** | Whether the Attachment is deleted or not |  |
+| **b_attachment_valid** | **Boolean** | Whether the Attachment is valid or not |  |
 | **e_attachment_verified** | [**FieldEAttachmentVerified**](FieldEAttachmentVerified.md) |  |  |
 | **t_attachment_rejectioncomment** | **String** | The rejectioncomment of the Attachment | [optional] |
 | **fki_user_id_owner** | **Integer** | The unique ID of the User | [optional] |
