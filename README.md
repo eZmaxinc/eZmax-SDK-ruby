@@ -253,7 +253,6 @@ Class | Method | HTTP request | Description
 *EzmaxApi::ObjectDiscussionmessageApi* | [**discussionmessage_create_object_v1**](docs/ObjectDiscussionmessageApi.md#discussionmessage_create_object_v1) | **POST** /1/object/discussionmessage | Create a new Discussionmessage
 *EzmaxApi::ObjectDiscussionmessageApi* | [**discussionmessage_delete_object_v1**](docs/ObjectDiscussionmessageApi.md#discussionmessage_delete_object_v1) | **DELETE** /1/object/discussionmessage/{pkiDiscussionmessageID} | Delete an existing Discussionmessage
 *EzmaxApi::ObjectDiscussionmessageApi* | [**discussionmessage_patch_object_v1**](docs/ObjectDiscussionmessageApi.md#discussionmessage_patch_object_v1) | **PATCH** /1/object/discussionmessage/{pkiDiscussionmessageID} | Patch an existing Discussionmessage
-*EzmaxApi::ObjectDocumenttypechecklistApi* | [**documenttypechecklist_patch_object_v1**](docs/ObjectDocumenttypechecklistApi.md#documenttypechecklist_patch_object_v1) | **PATCH** /1/object/documenttypechecklist/{pkiDocumenttypechecklistID} | Patch an existing Documenttypechecklist
 *EzmaxApi::ObjectDomainApi* | [**domain_create_object_v1**](docs/ObjectDomainApi.md#domain_create_object_v1) | **POST** /1/object/domain | Create a new Domain
 *EzmaxApi::ObjectDomainApi* | [**domain_delete_object_v1**](docs/ObjectDomainApi.md#domain_delete_object_v1) | **DELETE** /1/object/domain/{pkiDomainID} | Delete an existing Domain
 *EzmaxApi::ObjectDomainApi* | [**domain_get_autocomplete_v2**](docs/ObjectDomainApi.md#domain_get_autocomplete_v2) | **GET** /2/object/domain/getAutocomplete/{sSelector} | Retrieve Domain and IDs
@@ -1424,9 +1423,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::DiscussionmessageRequestPatch](docs/DiscussionmessageRequestPatch.md)
  - [EzmaxApi::DiscussionmessageResponse](docs/DiscussionmessageResponse.md)
  - [EzmaxApi::DiscussionmessageResponseCompound](docs/DiscussionmessageResponseCompound.md)
- - [EzmaxApi::DocumenttypechecklistPatchObjectV1Request](docs/DocumenttypechecklistPatchObjectV1Request.md)
- - [EzmaxApi::DocumenttypechecklistPatchObjectV1Response](docs/DocumenttypechecklistPatchObjectV1Response.md)
- - [EzmaxApi::DocumenttypechecklistRequestPatch](docs/DocumenttypechecklistRequestPatch.md)
  - [EzmaxApi::DomainAutocompleteElementResponse](docs/DomainAutocompleteElementResponse.md)
  - [EzmaxApi::DomainCreateObjectV1Request](docs/DomainCreateObjectV1Request.md)
  - [EzmaxApi::DomainCreateObjectV1Response](docs/DomainCreateObjectV1Response.md)
@@ -2445,7 +2441,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::FieldEDisclosureInteresttype](docs/FieldEDisclosureInteresttype.md)
  - [EzmaxApi::FieldEDiscussionRobot](docs/FieldEDiscussionRobot.md)
  - [EzmaxApi::FieldEDiscussionmessageStatus](docs/FieldEDiscussionmessageStatus.md)
- - [EzmaxApi::FieldEDocumenttypechecklistStatus](docs/FieldEDocumenttypechecklistStatus.md)
  - [EzmaxApi::FieldEErrorCode](docs/FieldEErrorCode.md)
  - [EzmaxApi::FieldEEzdoctemplatedocumentPrivacylevel](docs/FieldEEzdoctemplatedocumentPrivacylevel.md)
  - [EzmaxApi::FieldEEzmaxinvoicingPaymenttype](docs/FieldEEzmaxinvoicingPaymenttype.md)
