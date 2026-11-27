@@ -10,9 +10,7 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**reconciliation_get_communication_list_v1**](ObjectReconciliationApi.md#reconciliation_get_communication_list_v1) | **GET** /1/object/reconciliation/{pkiReconciliationID}/getCommunicationList | Retrieve Communication list |
 | [**reconciliation_get_communicationrecipients_v1**](ObjectReconciliationApi.md#reconciliation_get_communicationrecipients_v1) | **GET** /1/object/reconciliation/{pkiReconciliationID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**reconciliation_get_communicationsenders_v1**](ObjectReconciliationApi.md#reconciliation_get_communicationsenders_v1) | **GET** /1/object/reconciliation/{pkiReconciliationID}/getCommunicationsenders | Retrieve Communication senders |
-| [**reconciliation_get_documenttypechecklist_v1**](ObjectReconciliationApi.md#reconciliation_get_documenttypechecklist_v1) | **GET** /1/object/reconciliation/{pkiReconciliationID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**reconciliation_import_into_edmv1**](ObjectReconciliationApi.md#reconciliation_import_into_edmv1) | **POST** /1/object/reconciliation/{pkiReconciliationID}/importIntoEDM | Import attachments into the Reconciliation |
-| [**reconciliation_sync_documenttypechecklist_v1**](ObjectReconciliationApi.md#reconciliation_sync_documenttypechecklist_v1) | **POST** /1/object/reconciliation/{pkiReconciliationID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## reconciliation_batch_download_v1
@@ -431,75 +429,6 @@ end
 - **Accept**: application/json
 
 
-## reconciliation_get_documenttypechecklist_v1
-
-> <ReconciliationGetDocumenttypechecklistV1Response> reconciliation_get_documenttypechecklist_v1(pki_reconciliation_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectReconciliationApi.new
-pki_reconciliation_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.reconciliation_get_documenttypechecklist_v1(pki_reconciliation_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectReconciliationApi->reconciliation_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the reconciliation_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<ReconciliationGetDocumenttypechecklistV1Response>, Integer, Hash)> reconciliation_get_documenttypechecklist_v1_with_http_info(pki_reconciliation_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.reconciliation_get_documenttypechecklist_v1_with_http_info(pki_reconciliation_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <ReconciliationGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectReconciliationApi->reconciliation_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_reconciliation_id** | **Integer** |  |  |
-
-### Return type
-
-[**ReconciliationGetDocumenttypechecklistV1Response**](ReconciliationGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## reconciliation_import_into_edmv1
 
 > <ReconciliationImportIntoEDMV1Response> reconciliation_import_into_edmv1(pki_reconciliation_id, reconciliation_import_into_edmv1_request)
@@ -560,79 +489,6 @@ end
 ### Return type
 
 [**ReconciliationImportIntoEDMV1Response**](ReconciliationImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## reconciliation_sync_documenttypechecklist_v1
-
-> <ReconciliationSyncDocumenttypechecklistV1Response> reconciliation_sync_documenttypechecklist_v1(pki_reconciliation_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectReconciliationApi.new
-pki_reconciliation_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.reconciliation_sync_documenttypechecklist_v1(pki_reconciliation_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectReconciliationApi->reconciliation_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the reconciliation_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<ReconciliationSyncDocumenttypechecklistV1Response>, Integer, Hash)> reconciliation_sync_documenttypechecklist_v1_with_http_info(pki_reconciliation_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.reconciliation_sync_documenttypechecklist_v1_with_http_info(pki_reconciliation_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <ReconciliationSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectReconciliationApi->reconciliation_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_reconciliation_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**ReconciliationSyncDocumenttypechecklistV1Response**](ReconciliationSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

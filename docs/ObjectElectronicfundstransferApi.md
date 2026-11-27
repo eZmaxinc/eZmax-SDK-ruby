@@ -10,10 +10,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**electronicfundstransfer_get_communication_list_v1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_get_communication_list_v1) | **GET** /1/object/electronicfundstransfer/{pkiElectronicfundstransferID}/getCommunicationList | Retrieve Communication list |
 | [**electronicfundstransfer_get_communicationrecipients_v1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_get_communicationrecipients_v1) | **GET** /1/object/electronicfundstransfer/{pkiElectronicfundstransferID}/getCommunicationrecipients | Retrieve Electronicfundstransfer&#39;s Communicationrecipient |
 | [**electronicfundstransfer_get_communicationsenders_v1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_get_communicationsenders_v1) | **GET** /1/object/electronicfundstransfer/{pkiElectronicfundstransferID}/getCommunicationsenders | Retrieve Electronicfundstransfer&#39;s Communicationsender |
-| [**electronicfundstransfer_get_documenttypechecklist_v1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_get_documenttypechecklist_v1) | **GET** /1/object/electronicfundstransfer/{pkiElectronicfundstransferID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**electronicfundstransfer_get_list_v1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_get_list_v1) | **GET** /1/object/electronicfundstransfer/getList | Retrieve Electronicfundstransfer list |
 | [**electronicfundstransfer_import_into_edmv1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_import_into_edmv1) | **POST** /1/object/electronicfundstransfer/{pkiElectronicfundstransferID}/importIntoEDM | Import attachments into the Electronicfundstransfer |
-| [**electronicfundstransfer_sync_documenttypechecklist_v1**](ObjectElectronicfundstransferApi.md#electronicfundstransfer_sync_documenttypechecklist_v1) | **POST** /1/object/electronicfundstransfer/{pkiElectronicfundstransferID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## electronicfundstransfer_batch_download_v1
@@ -440,75 +438,6 @@ end
 - **Accept**: application/json
 
 
-## electronicfundstransfer_get_documenttypechecklist_v1
-
-> <ElectronicfundstransferGetDocumenttypechecklistV1Response> electronicfundstransfer_get_documenttypechecklist_v1(pki_electronicfundstransfer_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectElectronicfundstransferApi.new
-pki_electronicfundstransfer_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.electronicfundstransfer_get_documenttypechecklist_v1(pki_electronicfundstransfer_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectElectronicfundstransferApi->electronicfundstransfer_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the electronicfundstransfer_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<ElectronicfundstransferGetDocumenttypechecklistV1Response>, Integer, Hash)> electronicfundstransfer_get_documenttypechecklist_v1_with_http_info(pki_electronicfundstransfer_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.electronicfundstransfer_get_documenttypechecklist_v1_with_http_info(pki_electronicfundstransfer_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <ElectronicfundstransferGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectElectronicfundstransferApi->electronicfundstransfer_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_electronicfundstransfer_id** | **Integer** |  |  |
-
-### Return type
-
-[**ElectronicfundstransferGetDocumenttypechecklistV1Response**](ElectronicfundstransferGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## electronicfundstransfer_get_list_v1
 
 > <ElectronicfundstransferGetListV1Response> electronicfundstransfer_get_list_v1(opts)
@@ -652,79 +581,6 @@ end
 ### Return type
 
 [**ElectronicfundstransferImportIntoEDMV1Response**](ElectronicfundstransferImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## electronicfundstransfer_sync_documenttypechecklist_v1
-
-> <ElectronicfundstransferSyncDocumenttypechecklistV1Response> electronicfundstransfer_sync_documenttypechecklist_v1(pki_electronicfundstransfer_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectElectronicfundstransferApi.new
-pki_electronicfundstransfer_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.electronicfundstransfer_sync_documenttypechecklist_v1(pki_electronicfundstransfer_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectElectronicfundstransferApi->electronicfundstransfer_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the electronicfundstransfer_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<ElectronicfundstransferSyncDocumenttypechecklistV1Response>, Integer, Hash)> electronicfundstransfer_sync_documenttypechecklist_v1_with_http_info(pki_electronicfundstransfer_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.electronicfundstransfer_sync_documenttypechecklist_v1_with_http_info(pki_electronicfundstransfer_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <ElectronicfundstransferSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectElectronicfundstransferApi->electronicfundstransfer_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_electronicfundstransfer_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**ElectronicfundstransferSyncDocumenttypechecklistV1Response**](ElectronicfundstransferSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

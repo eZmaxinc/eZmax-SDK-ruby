@@ -25,7 +25,6 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**ezsignfolder_get_communication_list_v1**](ObjectEzsignfolderApi.md#ezsignfolder_get_communication_list_v1) | **GET** /1/object/ezsignfolder/{pkiEzsignfolderID}/getCommunicationList | Retrieve Communication list |
 | [**ezsignfolder_get_communicationrecipients_v1**](ObjectEzsignfolderApi.md#ezsignfolder_get_communicationrecipients_v1) | **GET** /1/object/ezsignfolder/{pkiEzsignfolderID}/getCommunicationrecipients | Retrieve Ezsignfolder&#39;s Communicationrecipient |
 | [**ezsignfolder_get_communicationsenders_v1**](ObjectEzsignfolderApi.md#ezsignfolder_get_communicationsenders_v1) | **GET** /1/object/ezsignfolder/{pkiEzsignfolderID}/getCommunicationsenders | Retrieve Ezsignfolder&#39;s Communicationsender |
-| [**ezsignfolder_get_documenttypechecklist_v1**](ObjectEzsignfolderApi.md#ezsignfolder_get_documenttypechecklist_v1) | **GET** /1/object/ezsignfolder/{pkiEzsignfolderID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**ezsignfolder_get_ezsignannotations_v1**](ObjectEzsignfolderApi.md#ezsignfolder_get_ezsignannotations_v1) | **GET** /1/object/ezsignfolder/{pkiEzsignfolderID}/getEzsignannotations | Retrieve an existing Ezsignfolder&#39;s Ezsignannotations |
 | [**ezsignfolder_get_ezsigndocuments_v1**](ObjectEzsignfolderApi.md#ezsignfolder_get_ezsigndocuments_v1) | **GET** /1/object/ezsignfolder/{pkiEzsignfolderID}/getEzsigndocuments | Retrieve an existing Ezsignfolder&#39;s Ezsigndocuments |
 | [**ezsignfolder_get_ezsigndocuments_v2**](ObjectEzsignfolderApi.md#ezsignfolder_get_ezsigndocuments_v2) | **GET** /2/object/ezsignfolder/{pkiEzsignfolderID}/getEzsigndocuments | Retrieve an existing Ezsignfolder&#39;s Ezsigndocuments |
@@ -46,7 +45,6 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**ezsignfolder_reorder_v2**](ObjectEzsignfolderApi.md#ezsignfolder_reorder_v2) | **POST** /2/object/ezsignfolder/{pkiEzsignfolderID}/reorder | Reorder Ezsigndocuments in the Ezsignfolder |
 | [**ezsignfolder_send_v1**](ObjectEzsignfolderApi.md#ezsignfolder_send_v1) | **POST** /1/object/ezsignfolder/{pkiEzsignfolderID}/send | Send the Ezsignfolder to the signatories for signature |
 | [**ezsignfolder_send_v3**](ObjectEzsignfolderApi.md#ezsignfolder_send_v3) | **POST** /3/object/ezsignfolder/{pkiEzsignfolderID}/send | Send the Ezsignfolder to the signatories for signature |
-| [**ezsignfolder_sync_documenttypechecklist_v1**](ObjectEzsignfolderApi.md#ezsignfolder_sync_documenttypechecklist_v1) | **POST** /1/object/ezsignfolder/{pkiEzsignfolderID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 | [**ezsignfolder_unsend_v1**](ObjectEzsignfolderApi.md#ezsignfolder_unsend_v1) | **POST** /1/object/ezsignfolder/{pkiEzsignfolderID}/unsend | Unsend the Ezsignfolder |
 
 
@@ -1557,75 +1555,6 @@ end
 - **Accept**: application/json
 
 
-## ezsignfolder_get_documenttypechecklist_v1
-
-> <EzsignfolderGetDocumenttypechecklistV1Response> ezsignfolder_get_documenttypechecklist_v1(pki_ezsignfolder_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectEzsignfolderApi.new
-pki_ezsignfolder_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.ezsignfolder_get_documenttypechecklist_v1(pki_ezsignfolder_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEzsignfolderApi->ezsignfolder_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the ezsignfolder_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<EzsignfolderGetDocumenttypechecklistV1Response>, Integer, Hash)> ezsignfolder_get_documenttypechecklist_v1_with_http_info(pki_ezsignfolder_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.ezsignfolder_get_documenttypechecklist_v1_with_http_info(pki_ezsignfolder_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <EzsignfolderGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEzsignfolderApi->ezsignfolder_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_ezsignfolder_id** | **Integer** |  |  |
-
-### Return type
-
-[**EzsignfolderGetDocumenttypechecklistV1Response**](EzsignfolderGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## ezsignfolder_get_ezsignannotations_v1
 
 > <EzsignfolderGetEzsignannotationsV1Response> ezsignfolder_get_ezsignannotations_v1(pki_ezsignfolder_id)
@@ -3063,79 +2992,6 @@ end
 ### Return type
 
 [**EzsignfolderSendV3Response**](EzsignfolderSendV3Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## ezsignfolder_sync_documenttypechecklist_v1
-
-> <EzsignfolderSyncDocumenttypechecklistV1Response> ezsignfolder_sync_documenttypechecklist_v1(pki_ezsignfolder_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectEzsignfolderApi.new
-pki_ezsignfolder_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.ezsignfolder_sync_documenttypechecklist_v1(pki_ezsignfolder_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEzsignfolderApi->ezsignfolder_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the ezsignfolder_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<EzsignfolderSyncDocumenttypechecklistV1Response>, Integer, Hash)> ezsignfolder_sync_documenttypechecklist_v1_with_http_info(pki_ezsignfolder_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.ezsignfolder_sync_documenttypechecklist_v1_with_http_info(pki_ezsignfolder_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <EzsignfolderSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEzsignfolderApi->ezsignfolder_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_ezsignfolder_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**EzsignfolderSyncDocumenttypechecklistV1Response**](EzsignfolderSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

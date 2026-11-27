@@ -10,10 +10,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**invoice_get_communication_list_v1**](ObjectInvoiceApi.md#invoice_get_communication_list_v1) | **GET** /1/object/invoice/{pkiInvoiceID}/getCommunicationList | Retrieve Communication list |
 | [**invoice_get_communicationrecipients_v1**](ObjectInvoiceApi.md#invoice_get_communicationrecipients_v1) | **GET** /1/object/invoice/{pkiInvoiceID}/getCommunicationrecipients | Retrieve Invoice&#39;s Communicationrecipient |
 | [**invoice_get_communicationsenders_v1**](ObjectInvoiceApi.md#invoice_get_communicationsenders_v1) | **GET** /1/object/invoice/{pkiInvoiceID}/getCommunicationsenders | Retrieve Invoice&#39;s Communicationsender |
-| [**invoice_get_documenttypechecklist_v1**](ObjectInvoiceApi.md#invoice_get_documenttypechecklist_v1) | **GET** /1/object/invoice/{pkiInvoiceID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**invoice_get_list_v1**](ObjectInvoiceApi.md#invoice_get_list_v1) | **GET** /1/object/invoice/getList | Retrieve Invoice list |
 | [**invoice_import_into_edmv1**](ObjectInvoiceApi.md#invoice_import_into_edmv1) | **POST** /1/object/invoice/{pkiInvoiceID}/importIntoEDM | Import attachments into the Invoice |
-| [**invoice_sync_documenttypechecklist_v1**](ObjectInvoiceApi.md#invoice_sync_documenttypechecklist_v1) | **POST** /1/object/invoice/{pkiInvoiceID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## invoice_batch_download_v1
@@ -442,75 +440,6 @@ end
 - **Accept**: application/json
 
 
-## invoice_get_documenttypechecklist_v1
-
-> <InvoiceGetDocumenttypechecklistV1Response> invoice_get_documenttypechecklist_v1(pki_invoice_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectInvoiceApi.new
-pki_invoice_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.invoice_get_documenttypechecklist_v1(pki_invoice_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectInvoiceApi->invoice_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the invoice_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<InvoiceGetDocumenttypechecklistV1Response>, Integer, Hash)> invoice_get_documenttypechecklist_v1_with_http_info(pki_invoice_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.invoice_get_documenttypechecklist_v1_with_http_info(pki_invoice_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <InvoiceGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectInvoiceApi->invoice_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_invoice_id** | **Integer** |  |  |
-
-### Return type
-
-[**InvoiceGetDocumenttypechecklistV1Response**](InvoiceGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## invoice_get_list_v1
 
 > <InvoiceGetListV1Response> invoice_get_list_v1(opts)
@@ -654,79 +583,6 @@ end
 ### Return type
 
 [**InvoiceImportIntoEDMV1Response**](InvoiceImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## invoice_sync_documenttypechecklist_v1
-
-> <InvoiceSyncDocumenttypechecklistV1Response> invoice_sync_documenttypechecklist_v1(pki_invoice_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectInvoiceApi.new
-pki_invoice_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.invoice_sync_documenttypechecklist_v1(pki_invoice_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectInvoiceApi->invoice_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the invoice_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<InvoiceSyncDocumenttypechecklistV1Response>, Integer, Hash)> invoice_sync_documenttypechecklist_v1_with_http_info(pki_invoice_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.invoice_sync_documenttypechecklist_v1_with_http_info(pki_invoice_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <InvoiceSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectInvoiceApi->invoice_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_invoice_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**InvoiceSyncDocumenttypechecklistV1Response**](InvoiceSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

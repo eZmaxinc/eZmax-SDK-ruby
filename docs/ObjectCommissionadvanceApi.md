@@ -10,9 +10,7 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**commissionadvance_get_communication_list_v1**](ObjectCommissionadvanceApi.md#commissionadvance_get_communication_list_v1) | **GET** /1/object/commissionadvance/{pkiCommissionadvanceID}/getCommunicationList | Retrieve Communication list |
 | [**commissionadvance_get_communicationrecipients_v1**](ObjectCommissionadvanceApi.md#commissionadvance_get_communicationrecipients_v1) | **GET** /1/object/commissionadvance/{pkiCommissionadvanceID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**commissionadvance_get_communicationsenders_v1**](ObjectCommissionadvanceApi.md#commissionadvance_get_communicationsenders_v1) | **GET** /1/object/commissionadvance/{pkiCommissionadvanceID}/getCommunicationsenders | Retrieve Communication senders |
-| [**commissionadvance_get_documenttypechecklist_v1**](ObjectCommissionadvanceApi.md#commissionadvance_get_documenttypechecklist_v1) | **GET** /1/object/commissionadvance/{pkiCommissionadvanceID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**commissionadvance_import_into_edmv1**](ObjectCommissionadvanceApi.md#commissionadvance_import_into_edmv1) | **POST** /1/object/commissionadvance/{pkiCommissionadvanceID}/importIntoEDM | Import attachments into the Commissionadvance |
-| [**commissionadvance_sync_documenttypechecklist_v1**](ObjectCommissionadvanceApi.md#commissionadvance_sync_documenttypechecklist_v1) | **POST** /1/object/commissionadvance/{pkiCommissionadvanceID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## commissionadvance_batch_download_v1
@@ -431,75 +429,6 @@ end
 - **Accept**: application/json
 
 
-## commissionadvance_get_documenttypechecklist_v1
-
-> <CommissionadvanceGetDocumenttypechecklistV1Response> commissionadvance_get_documenttypechecklist_v1(pki_commissionadvance_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectCommissionadvanceApi.new
-pki_commissionadvance_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.commissionadvance_get_documenttypechecklist_v1(pki_commissionadvance_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectCommissionadvanceApi->commissionadvance_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the commissionadvance_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<CommissionadvanceGetDocumenttypechecklistV1Response>, Integer, Hash)> commissionadvance_get_documenttypechecklist_v1_with_http_info(pki_commissionadvance_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.commissionadvance_get_documenttypechecklist_v1_with_http_info(pki_commissionadvance_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <CommissionadvanceGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectCommissionadvanceApi->commissionadvance_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_commissionadvance_id** | **Integer** |  |  |
-
-### Return type
-
-[**CommissionadvanceGetDocumenttypechecklistV1Response**](CommissionadvanceGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## commissionadvance_import_into_edmv1
 
 > <CommissionadvanceImportIntoEDMV1Response> commissionadvance_import_into_edmv1(pki_commissionadvance_id, commissionadvance_import_into_edmv1_request)
@@ -560,79 +489,6 @@ end
 ### Return type
 
 [**CommissionadvanceImportIntoEDMV1Response**](CommissionadvanceImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## commissionadvance_sync_documenttypechecklist_v1
-
-> <CommissionadvanceSyncDocumenttypechecklistV1Response> commissionadvance_sync_documenttypechecklist_v1(pki_commissionadvance_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectCommissionadvanceApi.new
-pki_commissionadvance_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.commissionadvance_sync_documenttypechecklist_v1(pki_commissionadvance_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectCommissionadvanceApi->commissionadvance_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the commissionadvance_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<CommissionadvanceSyncDocumenttypechecklistV1Response>, Integer, Hash)> commissionadvance_sync_documenttypechecklist_v1_with_http_info(pki_commissionadvance_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.commissionadvance_sync_documenttypechecklist_v1_with_http_info(pki_commissionadvance_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <CommissionadvanceSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectCommissionadvanceApi->commissionadvance_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_commissionadvance_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**CommissionadvanceSyncDocumenttypechecklistV1Response**](CommissionadvanceSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

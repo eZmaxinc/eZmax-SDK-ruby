@@ -11,10 +11,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**bankaccount_get_communication_list_v1**](ObjectBankaccountApi.md#bankaccount_get_communication_list_v1) | **GET** /1/object/bankaccount/{pkiBankaccountID}/getCommunicationList | Retrieve Communication list |
 | [**bankaccount_get_communicationrecipients_v1**](ObjectBankaccountApi.md#bankaccount_get_communicationrecipients_v1) | **GET** /1/object/bankaccount/{pkiBankaccountID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**bankaccount_get_communicationsenders_v1**](ObjectBankaccountApi.md#bankaccount_get_communicationsenders_v1) | **GET** /1/object/bankaccount/{pkiBankaccountID}/getCommunicationsenders | Retrieve Communication senders |
-| [**bankaccount_get_documenttypechecklist_v1**](ObjectBankaccountApi.md#bankaccount_get_documenttypechecklist_v1) | **GET** /1/object/bankaccount/{pkiBankaccountID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**bankaccount_get_list_v1**](ObjectBankaccountApi.md#bankaccount_get_list_v1) | **GET** /1/object/bankaccount/getList | Retrieve Bankaccount list |
 | [**bankaccount_import_into_edmv1**](ObjectBankaccountApi.md#bankaccount_import_into_edmv1) | **POST** /1/object/bankaccount/{pkiBankaccountID}/importIntoEDM | Import attachments into the Bankaccount |
-| [**bankaccount_sync_documenttypechecklist_v1**](ObjectBankaccountApi.md#bankaccount_sync_documenttypechecklist_v1) | **POST** /1/object/bankaccount/{pkiBankaccountID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## bankaccount_batch_download_v1
@@ -512,75 +510,6 @@ end
 - **Accept**: application/json
 
 
-## bankaccount_get_documenttypechecklist_v1
-
-> <BankaccountGetDocumenttypechecklistV1Response> bankaccount_get_documenttypechecklist_v1(pki_bankaccount_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectBankaccountApi.new
-pki_bankaccount_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.bankaccount_get_documenttypechecklist_v1(pki_bankaccount_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectBankaccountApi->bankaccount_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the bankaccount_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<BankaccountGetDocumenttypechecklistV1Response>, Integer, Hash)> bankaccount_get_documenttypechecklist_v1_with_http_info(pki_bankaccount_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.bankaccount_get_documenttypechecklist_v1_with_http_info(pki_bankaccount_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <BankaccountGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectBankaccountApi->bankaccount_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_bankaccount_id** | **Integer** |  |  |
-
-### Return type
-
-[**BankaccountGetDocumenttypechecklistV1Response**](BankaccountGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## bankaccount_get_list_v1
 
 > <BankaccountGetListV1Response> bankaccount_get_list_v1(opts)
@@ -722,79 +651,6 @@ end
 ### Return type
 
 [**BankaccountImportIntoEDMV1Response**](BankaccountImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## bankaccount_sync_documenttypechecklist_v1
-
-> <BankaccountSyncDocumenttypechecklistV1Response> bankaccount_sync_documenttypechecklist_v1(pki_bankaccount_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectBankaccountApi.new
-pki_bankaccount_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.bankaccount_sync_documenttypechecklist_v1(pki_bankaccount_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectBankaccountApi->bankaccount_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the bankaccount_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<BankaccountSyncDocumenttypechecklistV1Response>, Integer, Hash)> bankaccount_sync_documenttypechecklist_v1_with_http_info(pki_bankaccount_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.bankaccount_sync_documenttypechecklist_v1_with_http_info(pki_bankaccount_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <BankaccountSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectBankaccountApi->bankaccount_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_bankaccount_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**BankaccountSyncDocumenttypechecklistV1Response**](BankaccountSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

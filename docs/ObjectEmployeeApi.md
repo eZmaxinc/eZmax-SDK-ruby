@@ -10,10 +10,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**employee_get_communication_list_v1**](ObjectEmployeeApi.md#employee_get_communication_list_v1) | **GET** /1/object/employee/{pkiEmployeeID}/getCommunicationList | Retrieve Communication list |
 | [**employee_get_communicationrecipients_v1**](ObjectEmployeeApi.md#employee_get_communicationrecipients_v1) | **GET** /1/object/employee/{pkiEmployeeID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**employee_get_communicationsenders_v1**](ObjectEmployeeApi.md#employee_get_communicationsenders_v1) | **GET** /1/object/employee/{pkiEmployeeID}/getCommunicationsenders | Retrieve Communication senders |
-| [**employee_get_documenttypechecklist_v1**](ObjectEmployeeApi.md#employee_get_documenttypechecklist_v1) | **GET** /1/object/employee/{pkiEmployeeID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**employee_get_list_v1**](ObjectEmployeeApi.md#employee_get_list_v1) | **GET** /1/object/employee/getList | Retrieve Employee list |
 | [**employee_import_into_edmv1**](ObjectEmployeeApi.md#employee_import_into_edmv1) | **POST** /1/object/employee/{pkiEmployeeID}/importIntoEDM | Import attachments into the Employee |
-| [**employee_sync_documenttypechecklist_v1**](ObjectEmployeeApi.md#employee_sync_documenttypechecklist_v1) | **POST** /1/object/employee/{pkiEmployeeID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## employee_batch_download_v1
@@ -432,75 +430,6 @@ end
 - **Accept**: application/json
 
 
-## employee_get_documenttypechecklist_v1
-
-> <EmployeeGetDocumenttypechecklistV1Response> employee_get_documenttypechecklist_v1(pki_employee_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectEmployeeApi.new
-pki_employee_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.employee_get_documenttypechecklist_v1(pki_employee_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEmployeeApi->employee_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the employee_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<EmployeeGetDocumenttypechecklistV1Response>, Integer, Hash)> employee_get_documenttypechecklist_v1_with_http_info(pki_employee_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.employee_get_documenttypechecklist_v1_with_http_info(pki_employee_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <EmployeeGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEmployeeApi->employee_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_employee_id** | **Integer** |  |  |
-
-### Return type
-
-[**EmployeeGetDocumenttypechecklistV1Response**](EmployeeGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## employee_get_list_v1
 
 > <EmployeeGetListV1Response> employee_get_list_v1(opts)
@@ -644,79 +573,6 @@ end
 ### Return type
 
 [**EmployeeImportIntoEDMV1Response**](EmployeeImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## employee_sync_documenttypechecklist_v1
-
-> <EmployeeSyncDocumenttypechecklistV1Response> employee_sync_documenttypechecklist_v1(pki_employee_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectEmployeeApi.new
-pki_employee_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.employee_sync_documenttypechecklist_v1(pki_employee_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEmployeeApi->employee_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the employee_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<EmployeeSyncDocumenttypechecklistV1Response>, Integer, Hash)> employee_sync_documenttypechecklist_v1_with_http_info(pki_employee_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.employee_sync_documenttypechecklist_v1_with_http_info(pki_employee_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <EmployeeSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectEmployeeApi->employee_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_employee_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**EmployeeSyncDocumenttypechecklistV1Response**](EmployeeSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

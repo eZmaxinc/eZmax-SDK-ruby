@@ -10,10 +10,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**salary_get_communication_list_v1**](ObjectSalaryApi.md#salary_get_communication_list_v1) | **GET** /1/object/salary/{pkiSalaryID}/getCommunicationList | Retrieve Communication list |
 | [**salary_get_communicationrecipients_v1**](ObjectSalaryApi.md#salary_get_communicationrecipients_v1) | **GET** /1/object/salary/{pkiSalaryID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**salary_get_communicationsenders_v1**](ObjectSalaryApi.md#salary_get_communicationsenders_v1) | **GET** /1/object/salary/{pkiSalaryID}/getCommunicationsenders | Retrieve Communication senders |
-| [**salary_get_documenttypechecklist_v1**](ObjectSalaryApi.md#salary_get_documenttypechecklist_v1) | **GET** /1/object/salary/{pkiSalaryID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**salary_get_list_v1**](ObjectSalaryApi.md#salary_get_list_v1) | **GET** /1/object/salary/getList | Retrieve Salary list |
 | [**salary_import_into_edmv1**](ObjectSalaryApi.md#salary_import_into_edmv1) | **POST** /1/object/salary/{pkiSalaryID}/importIntoEDM | Import attachments into the Salary |
-| [**salary_sync_documenttypechecklist_v1**](ObjectSalaryApi.md#salary_sync_documenttypechecklist_v1) | **POST** /1/object/salary/{pkiSalaryID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## salary_batch_download_v1
@@ -432,75 +430,6 @@ end
 - **Accept**: application/json
 
 
-## salary_get_documenttypechecklist_v1
-
-> <SalaryGetDocumenttypechecklistV1Response> salary_get_documenttypechecklist_v1(pki_salary_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectSalaryApi.new
-pki_salary_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.salary_get_documenttypechecklist_v1(pki_salary_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSalaryApi->salary_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the salary_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<SalaryGetDocumenttypechecklistV1Response>, Integer, Hash)> salary_get_documenttypechecklist_v1_with_http_info(pki_salary_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.salary_get_documenttypechecklist_v1_with_http_info(pki_salary_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <SalaryGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSalaryApi->salary_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_salary_id** | **Integer** |  |  |
-
-### Return type
-
-[**SalaryGetDocumenttypechecklistV1Response**](SalaryGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## salary_get_list_v1
 
 > <SalaryGetListV1Response> salary_get_list_v1(opts)
@@ -642,79 +571,6 @@ end
 ### Return type
 
 [**SalaryImportIntoEDMV1Response**](SalaryImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## salary_sync_documenttypechecklist_v1
-
-> <SalarySyncDocumenttypechecklistV1Response> salary_sync_documenttypechecklist_v1(pki_salary_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectSalaryApi.new
-pki_salary_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.salary_sync_documenttypechecklist_v1(pki_salary_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSalaryApi->salary_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the salary_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<SalarySyncDocumenttypechecklistV1Response>, Integer, Hash)> salary_sync_documenttypechecklist_v1_with_http_info(pki_salary_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.salary_sync_documenttypechecklist_v1_with_http_info(pki_salary_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <SalarySyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSalaryApi->salary_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_salary_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**SalarySyncDocumenttypechecklistV1Response**](SalarySyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

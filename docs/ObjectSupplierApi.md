@@ -10,10 +10,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**supplier_get_communication_list_v1**](ObjectSupplierApi.md#supplier_get_communication_list_v1) | **GET** /1/object/supplier/{pkiSupplierID}/getCommunicationList | Retrieve Communication list |
 | [**supplier_get_communicationrecipients_v1**](ObjectSupplierApi.md#supplier_get_communicationrecipients_v1) | **GET** /1/object/supplier/{pkiSupplierID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**supplier_get_communicationsenders_v1**](ObjectSupplierApi.md#supplier_get_communicationsenders_v1) | **GET** /1/object/supplier/{pkiSupplierID}/getCommunicationsenders | Retrieve Communication senders |
-| [**supplier_get_documenttypechecklist_v1**](ObjectSupplierApi.md#supplier_get_documenttypechecklist_v1) | **GET** /1/object/supplier/{pkiSupplierID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**supplier_get_list_v1**](ObjectSupplierApi.md#supplier_get_list_v1) | **GET** /1/object/supplier/getList | Retrieve Supplier list |
 | [**supplier_import_into_edmv1**](ObjectSupplierApi.md#supplier_import_into_edmv1) | **POST** /1/object/supplier/{pkiSupplierID}/importIntoEDM | Import attachments into the Supplier |
-| [**supplier_sync_documenttypechecklist_v1**](ObjectSupplierApi.md#supplier_sync_documenttypechecklist_v1) | **POST** /1/object/supplier/{pkiSupplierID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## supplier_batch_download_v1
@@ -432,75 +430,6 @@ end
 - **Accept**: application/json
 
 
-## supplier_get_documenttypechecklist_v1
-
-> <SupplierGetDocumenttypechecklistV1Response> supplier_get_documenttypechecklist_v1(pki_supplier_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectSupplierApi.new
-pki_supplier_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.supplier_get_documenttypechecklist_v1(pki_supplier_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSupplierApi->supplier_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the supplier_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<SupplierGetDocumenttypechecklistV1Response>, Integer, Hash)> supplier_get_documenttypechecklist_v1_with_http_info(pki_supplier_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.supplier_get_documenttypechecklist_v1_with_http_info(pki_supplier_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <SupplierGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSupplierApi->supplier_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_supplier_id** | **Integer** |  |  |
-
-### Return type
-
-[**SupplierGetDocumenttypechecklistV1Response**](SupplierGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## supplier_get_list_v1
 
 > <SupplierGetListV1Response> supplier_get_list_v1(opts)
@@ -644,79 +573,6 @@ end
 ### Return type
 
 [**SupplierImportIntoEDMV1Response**](SupplierImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## supplier_sync_documenttypechecklist_v1
-
-> <SupplierSyncDocumenttypechecklistV1Response> supplier_sync_documenttypechecklist_v1(pki_supplier_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectSupplierApi.new
-pki_supplier_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.supplier_sync_documenttypechecklist_v1(pki_supplier_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSupplierApi->supplier_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the supplier_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<SupplierSyncDocumenttypechecklistV1Response>, Integer, Hash)> supplier_sync_documenttypechecklist_v1_with_http_info(pki_supplier_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.supplier_sync_documenttypechecklist_v1_with_http_info(pki_supplier_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <SupplierSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectSupplierApi->supplier_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_supplier_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**SupplierSyncDocumenttypechecklistV1Response**](SupplierSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 

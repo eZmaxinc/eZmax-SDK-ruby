@@ -10,10 +10,8 @@ All URIs are relative to *https://prod.api.appcluster01.ca-central-1.ezmax.com/r
 | [**adjustment_get_communication_list_v1**](ObjectAdjustmentApi.md#adjustment_get_communication_list_v1) | **GET** /1/object/adjustment/{pkiAdjustmentID}/getCommunicationList | Retrieve Communication list |
 | [**adjustment_get_communicationrecipients_v1**](ObjectAdjustmentApi.md#adjustment_get_communicationrecipients_v1) | **GET** /1/object/adjustment/{pkiAdjustmentID}/getCommunicationrecipients | Retrieve Communication recipients |
 | [**adjustment_get_communicationsenders_v1**](ObjectAdjustmentApi.md#adjustment_get_communicationsenders_v1) | **GET** /1/object/adjustment/{pkiAdjustmentID}/getCommunicationsenders | Retrieve Communication senders |
-| [**adjustment_get_documenttypechecklist_v1**](ObjectAdjustmentApi.md#adjustment_get_documenttypechecklist_v1) | **GET** /1/object/adjustment/{pkiAdjustmentID}/getDocumenttypechecklist | Retrieve Document type checklist |
 | [**adjustment_get_list_v1**](ObjectAdjustmentApi.md#adjustment_get_list_v1) | **GET** /1/object/adjustment/getList | Retrieve Adjustment list |
 | [**adjustment_import_into_edmv1**](ObjectAdjustmentApi.md#adjustment_import_into_edmv1) | **POST** /1/object/adjustment/{pkiAdjustmentID}/importIntoEDM | Import attachments into the Adjustment |
-| [**adjustment_sync_documenttypechecklist_v1**](ObjectAdjustmentApi.md#adjustment_sync_documenttypechecklist_v1) | **POST** /1/object/adjustment/{pkiAdjustmentID}/syncDocumenttypechecklist | Synchronize Document type checklist |
 
 
 ## adjustment_batch_download_v1
@@ -432,75 +430,6 @@ end
 - **Accept**: application/json
 
 
-## adjustment_get_documenttypechecklist_v1
-
-> <AdjustmentGetDocumenttypechecklistV1Response> adjustment_get_documenttypechecklist_v1(pki_adjustment_id)
-
-Retrieve Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectAdjustmentApi.new
-pki_adjustment_id = 56 # Integer | 
-
-begin
-  # Retrieve Document type checklist
-  result = api_instance.adjustment_get_documenttypechecklist_v1(pki_adjustment_id)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectAdjustmentApi->adjustment_get_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the adjustment_get_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<AdjustmentGetDocumenttypechecklistV1Response>, Integer, Hash)> adjustment_get_documenttypechecklist_v1_with_http_info(pki_adjustment_id)
-
-```ruby
-begin
-  # Retrieve Document type checklist
-  data, status_code, headers = api_instance.adjustment_get_documenttypechecklist_v1_with_http_info(pki_adjustment_id)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <AdjustmentGetDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectAdjustmentApi->adjustment_get_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_adjustment_id** | **Integer** |  |  |
-
-### Return type
-
-[**AdjustmentGetDocumenttypechecklistV1Response**](AdjustmentGetDocumenttypechecklistV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-
 ## adjustment_get_list_v1
 
 > <AdjustmentGetListV1Response> adjustment_get_list_v1(opts)
@@ -642,79 +571,6 @@ end
 ### Return type
 
 [**AdjustmentImportIntoEDMV1Response**](AdjustmentImportIntoEDMV1Response.md)
-
-### Authorization
-
-[Authorization](../README.md#Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-## adjustment_sync_documenttypechecklist_v1
-
-> <AdjustmentSyncDocumenttypechecklistV1Response> adjustment_sync_documenttypechecklist_v1(pki_adjustment_id, opts)
-
-Synchronize Document type checklist
-
-### Examples
-
-```ruby
-require 'time'
-require 'Ezmaxapi'
-# setup authorization
-EzmaxApi.configure do |config|
-  # Configure API key authorization: Authorization
-  config.api_key['Authorization'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['Authorization'] = 'Bearer'
-end
-
-api_instance = EzmaxApi::ObjectAdjustmentApi.new
-pki_adjustment_id = 56 # Integer | 
-opts = {
-  body: { ... } # Object | 
-}
-
-begin
-  # Synchronize Document type checklist
-  result = api_instance.adjustment_sync_documenttypechecklist_v1(pki_adjustment_id, opts)
-  p result
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectAdjustmentApi->adjustment_sync_documenttypechecklist_v1: #{e}"
-end
-```
-
-#### Using the adjustment_sync_documenttypechecklist_v1_with_http_info variant
-
-This returns an Array which contains the response data, status code and headers.
-
-> <Array(<AdjustmentSyncDocumenttypechecklistV1Response>, Integer, Hash)> adjustment_sync_documenttypechecklist_v1_with_http_info(pki_adjustment_id, opts)
-
-```ruby
-begin
-  # Synchronize Document type checklist
-  data, status_code, headers = api_instance.adjustment_sync_documenttypechecklist_v1_with_http_info(pki_adjustment_id, opts)
-  p status_code # => 2xx
-  p headers # => { ... }
-  p data # => <AdjustmentSyncDocumenttypechecklistV1Response>
-rescue EzmaxApi::ApiError => e
-  puts "Error when calling ObjectAdjustmentApi->adjustment_sync_documenttypechecklist_v1_with_http_info: #{e}"
-end
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **pki_adjustment_id** | **Integer** |  |  |
-| **body** | **Object** |  | [optional] |
-
-### Return type
-
-[**AdjustmentSyncDocumenttypechecklistV1Response**](AdjustmentSyncDocumenttypechecklistV1Response.md)
 
 ### Authorization
 
