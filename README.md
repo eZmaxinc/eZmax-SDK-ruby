@@ -130,7 +130,6 @@ Class | Method | HTTP request | Description
 *EzmaxApi::ObjectAttachmentApi* | [**attachment_get_attachmentlogs_v1**](docs/ObjectAttachmentApi.md#attachment_get_attachmentlogs_v1) | **GET** /1/object/attachment/{pkiAttachmentID}/getAttachmentlogs | Retrieve the Attachmentlogs
 *EzmaxApi::ObjectAttachmentApi* | [**attachment_rename_v1**](docs/ObjectAttachmentApi.md#attachment_rename_v1) | **POST** /1/object/attachment/{pkiAttachmentID}/rename | Rename an attachment
 *EzmaxApi::ObjectAttachmentApi* | [**attachment_restore_v1**](docs/ObjectAttachmentApi.md#attachment_restore_v1) | **POST** /1/object/attachment/{pkiAttachmentID}/restore | Restore a deleted attachment
-*EzmaxApi::ObjectAttachmentApi* | [**attachment_set_document_type_v1**](docs/ObjectAttachmentApi.md#attachment_set_document_type_v1) | **POST** /1/object/attachment/{pkiAttachmentID}/setDocumentType | Change attachment document type
 *EzmaxApi::ObjectAttachmentApi* | [**attachment_set_privacy_v1**](docs/ObjectAttachmentApi.md#attachment_set_privacy_v1) | **POST** /1/object/attachment/{pkiAttachmentID}/setPrivacy | Change the attachment privacy
 *EzmaxApi::ObjectAttachmentApi* | [**attachment_validate_v1**](docs/ObjectAttachmentApi.md#attachment_validate_v1) | **POST** /1/object/attachment/{pkiAttachmentID}/validate | Validate an existing attachment
 *EzmaxApi::ObjectAttachmentrejectreasonApi* | [**attachmentrejectreason_get_autocomplete_v2**](docs/ObjectAttachmentrejectreasonApi.md#attachmentrejectreason_get_autocomplete_v2) | **GET** /2/object/attachmentrejectreason/getAutocomplete/{sSelector} | Retrieve Attachmentrejectreasons and IDs
@@ -254,12 +253,6 @@ Class | Method | HTTP request | Description
 *EzmaxApi::ObjectDiscussionmessageApi* | [**discussionmessage_create_object_v1**](docs/ObjectDiscussionmessageApi.md#discussionmessage_create_object_v1) | **POST** /1/object/discussionmessage | Create a new Discussionmessage
 *EzmaxApi::ObjectDiscussionmessageApi* | [**discussionmessage_delete_object_v1**](docs/ObjectDiscussionmessageApi.md#discussionmessage_delete_object_v1) | **DELETE** /1/object/discussionmessage/{pkiDiscussionmessageID} | Delete an existing Discussionmessage
 *EzmaxApi::ObjectDiscussionmessageApi* | [**discussionmessage_patch_object_v1**](docs/ObjectDiscussionmessageApi.md#discussionmessage_patch_object_v1) | **PATCH** /1/object/discussionmessage/{pkiDiscussionmessageID} | Patch an existing Discussionmessage
-*EzmaxApi::ObjectDocumenttypeApi* | [**documenttype_create_object_v1**](docs/ObjectDocumenttypeApi.md#documenttype_create_object_v1) | **POST** /1/object/documenttype | Create a new Documenttype
-*EzmaxApi::ObjectDocumenttypeApi* | [**documenttype_edit_object_v1**](docs/ObjectDocumenttypeApi.md#documenttype_edit_object_v1) | **PUT** /1/object/documenttype/{pkiDocumenttypeID} | Edit an existing Documenttype
-*EzmaxApi::ObjectDocumenttypeApi* | [**documenttype_get_autocomplete_v2**](docs/ObjectDocumenttypeApi.md#documenttype_get_autocomplete_v2) | **GET** /2/object/documenttype/getAutocomplete/{sSelector} | Retrieve Documenttypes and IDs
-*EzmaxApi::ObjectDocumenttypeApi* | [**documenttype_get_list_v1**](docs/ObjectDocumenttypeApi.md#documenttype_get_list_v1) | **GET** /1/object/documenttype/getList | Retrieve Documenttype list
-*EzmaxApi::ObjectDocumenttypeApi* | [**documenttype_get_object_v2**](docs/ObjectDocumenttypeApi.md#documenttype_get_object_v2) | **GET** /2/object/documenttype/{pkiDocumenttypeID} | Retrieve an existing Documenttype
-*EzmaxApi::ObjectDocumenttypechecklistApi* | [**documenttypechecklist_delete_object_v1**](docs/ObjectDocumenttypechecklistApi.md#documenttypechecklist_delete_object_v1) | **DELETE** /1/object/documenttypechecklist/{pkiDocumenttypechecklistID} | Delete an existing Documenttypechecklist
 *EzmaxApi::ObjectDocumenttypechecklistApi* | [**documenttypechecklist_patch_object_v1**](docs/ObjectDocumenttypechecklistApi.md#documenttypechecklist_patch_object_v1) | **PATCH** /1/object/documenttypechecklist/{pkiDocumenttypechecklistID} | Patch an existing Documenttypechecklist
 *EzmaxApi::ObjectDomainApi* | [**domain_create_object_v1**](docs/ObjectDomainApi.md#domain_create_object_v1) | **POST** /1/object/domain | Create a new Domain
 *EzmaxApi::ObjectDomainApi* | [**domain_delete_object_v1**](docs/ObjectDomainApi.md#domain_delete_object_v1) | **DELETE** /1/object/domain/{pkiDomainID} | Delete an existing Domain
@@ -609,7 +602,6 @@ Class | Method | HTTP request | Description
 *EzmaxApi::ObjectInscriptionApi* | [**inscription_get_object_v2**](docs/ObjectInscriptionApi.md#inscription_get_object_v2) | **GET** /2/object/inscription/{pkiInscriptionID} | Retrieve an existing Inscription
 *EzmaxApi::ObjectInscriptionApi* | [**inscription_import_into_edmv1**](docs/ObjectInscriptionApi.md#inscription_import_into_edmv1) | **POST** /1/object/inscription/{pkiInscriptionID}/importIntoEDM | Import attachments into the Inscription
 *EzmaxApi::ObjectInscriptionApi* | [**inscription_prepare_files_transfer_v1**](docs/ObjectInscriptionApi.md#inscription_prepare_files_transfer_v1) | **POST** /1/object/inscription/{pkiInscriptionID}/prepareFilesTransfer | Prepares file transfer into EDM
-*EzmaxApi::ObjectInscriptionApi* | [**inscription_synchronization_documenttype_v1**](docs/ObjectInscriptionApi.md#inscription_synchronization_documenttype_v1) | **POST** /1/object/inscription/{pkiInscriptionID}/synchronizationDocumenttype | Synchronization of the Documenttype in the Inscription
 *EzmaxApi::ObjectInscriptionchecklistApi* | [**inscriptionchecklist_get_autocomplete_v3**](docs/ObjectInscriptionchecklistApi.md#inscriptionchecklist_get_autocomplete_v3) | **GET** /3/object/inscriptionchecklist/getAutocomplete/{sSelector} | Retrieve Inscriptionchecklists and IDs
 *EzmaxApi::ObjectInscriptionnotauthenticatedApi* | [**inscriptionnotauthenticated_batch_download_v1**](docs/ObjectInscriptionnotauthenticatedApi.md#inscriptionnotauthenticated_batch_download_v1) | **POST** /1/object/inscriptionnotauthenticated/{pkiInscriptionnotauthenticatedID}/batchDownload | Download multiples attachments from a Inscriptionnotauthenticated
 *EzmaxApi::ObjectInscriptionnotauthenticatedApi* | [**inscriptionnotauthenticated_fill_inscriptionnotauthenticatedcondition_v1**](docs/ObjectInscriptionnotauthenticatedApi.md#inscriptionnotauthenticated_fill_inscriptionnotauthenticatedcondition_v1) | **POST** /1/object/inscriptionnotauthenticated/{pkiInscriptionnotauthenticatedID}/fillInscriptionnotauthenticatedcondition | Fills the Inscriptionnotauthenticatedcondition in the Inscriptionnotauthenticated
@@ -956,9 +948,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::AttachmentRestoreV1Request](docs/AttachmentRestoreV1Request.md)
  - [EzmaxApi::AttachmentRestoreV1Response](docs/AttachmentRestoreV1Response.md)
  - [EzmaxApi::AttachmentRestoreV1ResponseMPayload](docs/AttachmentRestoreV1ResponseMPayload.md)
- - [EzmaxApi::AttachmentSetDocumentTypeV1Request](docs/AttachmentSetDocumentTypeV1Request.md)
- - [EzmaxApi::AttachmentSetDocumentTypeV1Response](docs/AttachmentSetDocumentTypeV1Response.md)
- - [EzmaxApi::AttachmentSetDocumentTypeV1ResponseMPayload](docs/AttachmentSetDocumentTypeV1ResponseMPayload.md)
  - [EzmaxApi::AttachmentSetPrivacyV1Request](docs/AttachmentSetPrivacyV1Request.md)
  - [EzmaxApi::AttachmentSetPrivacyV1Response](docs/AttachmentSetPrivacyV1Response.md)
  - [EzmaxApi::AttachmentSetPrivacyV1ResponseMPayload](docs/AttachmentSetPrivacyV1ResponseMPayload.md)
@@ -1167,7 +1156,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::CompanyGetAutocompleteV2Response](docs/CompanyGetAutocompleteV2Response.md)
  - [EzmaxApi::CompanyGetAutocompleteV2ResponseMPayload](docs/CompanyGetAutocompleteV2ResponseMPayload.md)
  - [EzmaxApi::ComputedECommunicationDirection](docs/ComputedECommunicationDirection.md)
- - [EzmaxApi::ComputedEDocumenttypeStep](docs/ComputedEDocumenttypeStep.md)
  - [EzmaxApi::ComputedEEzsigndocumentSteptype](docs/ComputedEEzsigndocumentSteptype.md)
  - [EzmaxApi::ComputedEEzsignfolderAccess](docs/ComputedEEzsignfolderAccess.md)
  - [EzmaxApi::ComputedEEzsignimportfolderStatus](docs/ComputedEEzsignimportfolderStatus.md)
@@ -1436,24 +1424,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::DiscussionmessageRequestPatch](docs/DiscussionmessageRequestPatch.md)
  - [EzmaxApi::DiscussionmessageResponse](docs/DiscussionmessageResponse.md)
  - [EzmaxApi::DiscussionmessageResponseCompound](docs/DiscussionmessageResponseCompound.md)
- - [EzmaxApi::DocumenttypeAutocompleteElementResponse](docs/DocumenttypeAutocompleteElementResponse.md)
- - [EzmaxApi::DocumenttypeCreateObjectV1Request](docs/DocumenttypeCreateObjectV1Request.md)
- - [EzmaxApi::DocumenttypeCreateObjectV1Response](docs/DocumenttypeCreateObjectV1Response.md)
- - [EzmaxApi::DocumenttypeCreateObjectV1ResponseMPayload](docs/DocumenttypeCreateObjectV1ResponseMPayload.md)
- - [EzmaxApi::DocumenttypeEditObjectV1Request](docs/DocumenttypeEditObjectV1Request.md)
- - [EzmaxApi::DocumenttypeEditObjectV1Response](docs/DocumenttypeEditObjectV1Response.md)
- - [EzmaxApi::DocumenttypeGetAutocompleteV2Response](docs/DocumenttypeGetAutocompleteV2Response.md)
- - [EzmaxApi::DocumenttypeGetAutocompleteV2ResponseMPayload](docs/DocumenttypeGetAutocompleteV2ResponseMPayload.md)
- - [EzmaxApi::DocumenttypeGetListV1Response](docs/DocumenttypeGetListV1Response.md)
- - [EzmaxApi::DocumenttypeGetListV1ResponseMPayload](docs/DocumenttypeGetListV1ResponseMPayload.md)
- - [EzmaxApi::DocumenttypeGetObjectV2Response](docs/DocumenttypeGetObjectV2Response.md)
- - [EzmaxApi::DocumenttypeGetObjectV2ResponseMPayload](docs/DocumenttypeGetObjectV2ResponseMPayload.md)
- - [EzmaxApi::DocumenttypeListElement](docs/DocumenttypeListElement.md)
- - [EzmaxApi::DocumenttypeRequest](docs/DocumenttypeRequest.md)
- - [EzmaxApi::DocumenttypeRequestCompound](docs/DocumenttypeRequestCompound.md)
- - [EzmaxApi::DocumenttypeResponse](docs/DocumenttypeResponse.md)
- - [EzmaxApi::DocumenttypeResponseCompound](docs/DocumenttypeResponseCompound.md)
- - [EzmaxApi::DocumenttypechecklistDeleteObjectV1Response](docs/DocumenttypechecklistDeleteObjectV1Response.md)
  - [EzmaxApi::DocumenttypechecklistPatchObjectV1Request](docs/DocumenttypechecklistPatchObjectV1Request.md)
  - [EzmaxApi::DocumenttypechecklistPatchObjectV1Response](docs/DocumenttypechecklistPatchObjectV1Response.md)
  - [EzmaxApi::DocumenttypechecklistRequestPatch](docs/DocumenttypechecklistRequestPatch.md)
@@ -2475,13 +2445,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::FieldEDisclosureInteresttype](docs/FieldEDisclosureInteresttype.md)
  - [EzmaxApi::FieldEDiscussionRobot](docs/FieldEDiscussionRobot.md)
  - [EzmaxApi::FieldEDiscussionmessageStatus](docs/FieldEDiscussionmessageStatus.md)
- - [EzmaxApi::FieldEDocumenttypeEzcom](docs/FieldEDocumenttypeEzcom.md)
- - [EzmaxApi::FieldEDocumenttypePrivacydefault](docs/FieldEDocumenttypePrivacydefault.md)
- - [EzmaxApi::FieldEDocumenttypeRepossession](docs/FieldEDocumenttypeRepossession.md)
- - [EzmaxApi::FieldEDocumenttypeSalebyowner](docs/FieldEDocumenttypeSalebyowner.md)
- - [EzmaxApi::FieldEDocumenttypeSaledisplaybyrole](docs/FieldEDocumenttypeSaledisplaybyrole.md)
- - [EzmaxApi::FieldEDocumenttypeStatusdefault](docs/FieldEDocumenttypeStatusdefault.md)
- - [EzmaxApi::FieldEDocumenttypeTransactiontype](docs/FieldEDocumenttypeTransactiontype.md)
  - [EzmaxApi::FieldEDocumenttypechecklistStatus](docs/FieldEDocumenttypechecklistStatus.md)
  - [EzmaxApi::FieldEErrorCode](docs/FieldEErrorCode.md)
  - [EzmaxApi::FieldEEzdoctemplatedocumentPrivacylevel](docs/FieldEEzdoctemplatedocumentPrivacylevel.md)
@@ -2680,7 +2643,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::InscriptionPrepareFilesTransferV1ResponseMPayload](docs/InscriptionPrepareFilesTransferV1ResponseMPayload.md)
  - [EzmaxApi::InscriptionResponse](docs/InscriptionResponse.md)
  - [EzmaxApi::InscriptionResponseCompound](docs/InscriptionResponseCompound.md)
- - [EzmaxApi::InscriptionSynchronizationDocumenttypeV1Response](docs/InscriptionSynchronizationDocumenttypeV1Response.md)
  - [EzmaxApi::InscriptionchecklistAutocompleteElementResponse](docs/InscriptionchecklistAutocompleteElementResponse.md)
  - [EzmaxApi::InscriptionchecklistGetAutocompleteV3Response](docs/InscriptionchecklistGetAutocompleteV3Response.md)
  - [EzmaxApi::InscriptionchecklistGetAutocompleteV3ResponseMPayload](docs/InscriptionchecklistGetAutocompleteV3ResponseMPayload.md)
@@ -2785,7 +2747,6 @@ Class | Method | HTTP request | Description
  - [EzmaxApi::MultilingualApikeyDescription](docs/MultilingualApikeyDescription.md)
  - [EzmaxApi::MultilingualBillingentityinternalDescription](docs/MultilingualBillingentityinternalDescription.md)
  - [EzmaxApi::MultilingualBrandingDescription](docs/MultilingualBrandingDescription.md)
- - [EzmaxApi::MultilingualDocumenttypeName](docs/MultilingualDocumenttypeName.md)
  - [EzmaxApi::MultilingualEzdoctemplatedocumentName](docs/MultilingualEzdoctemplatedocumentName.md)
  - [EzmaxApi::MultilingualEzmaxcustomerCompany](docs/MultilingualEzmaxcustomerCompany.md)
  - [EzmaxApi::MultilingualEzmaxcustomerNote](docs/MultilingualEzmaxcustomerNote.md)
