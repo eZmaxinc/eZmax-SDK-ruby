@@ -1694,6 +1694,7 @@ docs/FieldEEzsigntemplatesignatureType.md
 docs/FieldEEzsigntemplatesignaturepaymentdetailTaxable.md
 docs/FieldEEzsigntemplatesignerMapping.md
 docs/FieldEEzsigntemplatesignerRole.md
+docs/FieldEGlaccountContainertype.md
 docs/FieldEInscriptionRemunerationinscriptorsellertype.md
 docs/FieldEInscriptionRemunerationreferencetype.md
 docs/FieldEInscriptionRemunerationtotaltype.md
@@ -4484,6 +4485,7 @@ lib/Ezmaxapi/models/field_e_ezsigntemplatesignature_type.rb
 lib/Ezmaxapi/models/field_e_ezsigntemplatesignaturepaymentdetail_taxable.rb
 lib/Ezmaxapi/models/field_e_ezsigntemplatesigner_mapping.rb
 lib/Ezmaxapi/models/field_e_ezsigntemplatesigner_role.rb
+lib/Ezmaxapi/models/field_e_glaccount_containertype.rb
 lib/Ezmaxapi/models/field_e_inscription_remunerationinscriptorsellertype.rb
 lib/Ezmaxapi/models/field_e_inscription_remunerationreferencetype.rb
 lib/Ezmaxapi/models/field_e_inscription_remunerationtotaltype.rb
