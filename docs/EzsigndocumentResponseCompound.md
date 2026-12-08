@@ -7,6 +7,8 @@
 | **pki_ezsigndocument_id** | **Integer** | The unique ID of the Ezsigndocument |  |
 | **fki_ezsignfolder_id** | **Integer** | The unique ID of the Ezsignfolder |  |
 | **fki_ezsignfoldersignerassociation_id_declinedtosign** | **Integer** | The unique ID of the Ezsignfoldersignerassociation | [optional] |
+| **fki_ezsigntemplate_id** | **Integer** | The unique ID of the Ezsigntemplate | [optional] |
+| **s_ezsigntemplate_description** | **String** | The description of the Ezsigntemplate | [optional] |
 | **dt_ezsigndocument_duedate** | **String** | The maximum date and time at which the Ezsigndocument can be signed. |  |
 | **dt_ezsignform_completed** | **String** | The date and time at which the Ezsignform has been completed. | [optional] |
 | **fki_language_id** | **Integer** | The unique ID of the Language.  Valid values:  |Value|Description| |-|-| |1|French| |2|English| | [optional] |
@@ -46,6 +48,8 @@ instance = EzmaxApi::EzsigndocumentResponseCompound.new(
   pki_ezsigndocument_id: 97,
   fki_ezsignfolder_id: 33,
   fki_ezsignfoldersignerassociation_id_declinedtosign: 20,
+  fki_ezsigntemplate_id: 36,
+  s_ezsigntemplate_description: Standard Contract,
   dt_ezsigndocument_duedate: 2020-12-31 23:59:59,
   dt_ezsignform_completed: 2020-12-31 23:59:59,
   fki_language_id: 2,

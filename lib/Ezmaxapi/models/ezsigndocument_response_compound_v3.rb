@@ -25,6 +25,12 @@ module EzmaxApi
     # The unique ID of the Ezsignfoldersignerassociation
     attr_accessor :fki_ezsignfoldersignerassociation_id_declinedtosign
 
+    # The unique ID of the Ezsigntemplate
+    attr_accessor :fki_ezsigntemplate_id
+
+    # The description of the Ezsigntemplate
+    attr_accessor :s_ezsigntemplate_description
+
     # The maximum date and time at which the Ezsigndocument can be signed.
     attr_accessor :dt_ezsigndocument_duedate
 
@@ -127,6 +133,8 @@ module EzmaxApi
         :'pki_ezsigndocument_id' => :'pkiEzsigndocumentID',
         :'fki_ezsignfolder_id' => :'fkiEzsignfolderID',
         :'fki_ezsignfoldersignerassociation_id_declinedtosign' => :'fkiEzsignfoldersignerassociationIDDeclinedtosign',
+        :'fki_ezsigntemplate_id' => :'fkiEzsigntemplateID',
+        :'s_ezsigntemplate_description' => :'sEzsigntemplateDescription',
         :'dt_ezsigndocument_duedate' => :'dtEzsigndocumentDuedate',
         :'dt_ezsignform_completed' => :'dtEzsignformCompleted',
         :'fki_language_id' => :'fkiLanguageID',
@@ -172,6 +180,8 @@ module EzmaxApi
         :'pki_ezsigndocument_id' => :'Integer',
         :'fki_ezsignfolder_id' => :'Integer',
         :'fki_ezsignfoldersignerassociation_id_declinedtosign' => :'Integer',
+        :'fki_ezsigntemplate_id' => :'Integer',
+        :'s_ezsigntemplate_description' => :'String',
         :'dt_ezsigndocument_duedate' => :'String',
         :'dt_ezsignform_completed' => :'String',
         :'fki_language_id' => :'Integer',
@@ -254,6 +264,14 @@ module EzmaxApi
 
       if attributes.key?(:'fki_ezsignfoldersignerassociation_id_declinedtosign')
         self.fki_ezsignfoldersignerassociation_id_declinedtosign = attributes[:'fki_ezsignfoldersignerassociation_id_declinedtosign']
+      end
+
+      if attributes.key?(:'fki_ezsigntemplate_id')
+        self.fki_ezsigntemplate_id = attributes[:'fki_ezsigntemplate_id']
+      end
+
+      if attributes.key?(:'s_ezsigntemplate_description')
+        self.s_ezsigntemplate_description = attributes[:'s_ezsigntemplate_description']
       end
 
       if attributes.key?(:'dt_ezsigndocument_duedate')
@@ -416,6 +434,15 @@ module EzmaxApi
         invalid_properties.push('invalid value for "fki_ezsignfoldersignerassociation_id_declinedtosign", must be greater than or equal to 0.')
       end
 
+      if !@fki_ezsigntemplate_id.nil? && @fki_ezsigntemplate_id < 0
+        invalid_properties.push('invalid value for "fki_ezsigntemplate_id", must be greater than or equal to 0.')
+      end
+
+      pattern = Regexp.new(/^.{0,80}$/)
+      if !@s_ezsigntemplate_description.nil? && @s_ezsigntemplate_description !~ pattern
+        invalid_properties.push("invalid value for \"s_ezsigntemplate_description\", must conform to the pattern #{pattern}.")
+      end
+
       if @dt_ezsigndocument_duedate.nil?
         invalid_properties.push('invalid value for "dt_ezsigndocument_duedate", dt_ezsigndocument_duedate cannot be nil.')
       end
@@ -527,6 +554,8 @@ module EzmaxApi
       return false if @fki_ezsignfolder_id.nil?
       return false if @fki_ezsignfolder_id < 0
       return false if !@fki_ezsignfoldersignerassociation_id_declinedtosign.nil? && @fki_ezsignfoldersignerassociation_id_declinedtosign < 0
+      return false if !@fki_ezsigntemplate_id.nil? && @fki_ezsigntemplate_id < 0
+      return false if !@s_ezsigntemplate_description.nil? && @s_ezsigntemplate_description !~ Regexp.new(/^.{0,80}$/)
       return false if @dt_ezsigndocument_duedate.nil?
       return false if !@fki_language_id.nil? && @fki_language_id > 2
       return false if !@fki_language_id.nil? && @fki_language_id < 1
@@ -594,6 +623,35 @@ module EzmaxApi
       end
 
       @fki_ezsignfoldersignerassociation_id_declinedtosign = fki_ezsignfoldersignerassociation_id_declinedtosign
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] fki_ezsigntemplate_id Value to be assigned
+    def fki_ezsigntemplate_id=(fki_ezsigntemplate_id)
+      if fki_ezsigntemplate_id.nil?
+        fail ArgumentError, 'fki_ezsigntemplate_id cannot be nil'
+      end
+
+      if fki_ezsigntemplate_id < 0
+        fail ArgumentError, 'invalid value for "fki_ezsigntemplate_id", must be greater than or equal to 0.'
+      end
+
+      @fki_ezsigntemplate_id = fki_ezsigntemplate_id
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] s_ezsigntemplate_description Value to be assigned
+    def s_ezsigntemplate_description=(s_ezsigntemplate_description)
+      if s_ezsigntemplate_description.nil?
+        fail ArgumentError, 's_ezsigntemplate_description cannot be nil'
+      end
+
+      pattern = Regexp.new(/^.{0,80}$/)
+      if s_ezsigntemplate_description !~ pattern
+        fail ArgumentError, "invalid value for \"s_ezsigntemplate_description\", must conform to the pattern #{pattern}."
+      end
+
+      @s_ezsigntemplate_description = s_ezsigntemplate_description
     end
 
     # Custom attribute writer method with validation
@@ -821,6 +879,8 @@ module EzmaxApi
           pki_ezsigndocument_id == o.pki_ezsigndocument_id &&
           fki_ezsignfolder_id == o.fki_ezsignfolder_id &&
           fki_ezsignfoldersignerassociation_id_declinedtosign == o.fki_ezsignfoldersignerassociation_id_declinedtosign &&
+          fki_ezsigntemplate_id == o.fki_ezsigntemplate_id &&
+          s_ezsigntemplate_description == o.s_ezsigntemplate_description &&
           dt_ezsigndocument_duedate == o.dt_ezsigndocument_duedate &&
           dt_ezsignform_completed == o.dt_ezsignform_completed &&
           fki_language_id == o.fki_language_id &&
@@ -858,7 +918,7 @@ module EzmaxApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pki_ezsigndocument_id, fki_ezsignfolder_id, fki_ezsignfoldersignerassociation_id_declinedtosign, dt_ezsigndocument_duedate, dt_ezsignform_completed, fki_language_id, s_ezsigndocument_name, e_ezsigndocument_step, dt_ezsigndocument_firstsend, dt_ezsigndocument_lastsend, i_ezsigndocument_order, i_ezsigndocument_pagetotal, i_ezsigndocument_signaturesigned, i_ezsigndocument_signaturetotal, i_ezsigndocument_formfieldtotal, s_ezsigndocument_md5initial, t_ezsigndocument_declinedtosignreason, s_ezsigndocument_md5signed, b_ezsigndocument_ezsignform, b_ezsigndocument_hassignedsignatures, b_ezsigndocument_sendtoged, obj_audit, s_ezsigndocument_externalid, i_ezsigndocument_ezsignsignatureattachmenttotal, i_ezsigndocument_ezsigndiscussiontotal, i_ezsigndocument_steptotal, i_ezsigndocument_stepcurrent, a_obj_ezsignfoldersignerassociationstatus, a_obj_ezsigndocumentdependency].hash
+      [pki_ezsigndocument_id, fki_ezsignfolder_id, fki_ezsignfoldersignerassociation_id_declinedtosign, fki_ezsigntemplate_id, s_ezsigntemplate_description, dt_ezsigndocument_duedate, dt_ezsignform_completed, fki_language_id, s_ezsigndocument_name, e_ezsigndocument_step, dt_ezsigndocument_firstsend, dt_ezsigndocument_lastsend, i_ezsigndocument_order, i_ezsigndocument_pagetotal, i_ezsigndocument_signaturesigned, i_ezsigndocument_signaturetotal, i_ezsigndocument_formfieldtotal, s_ezsigndocument_md5initial, t_ezsigndocument_declinedtosignreason, s_ezsigndocument_md5signed, b_ezsigndocument_ezsignform, b_ezsigndocument_hassignedsignatures, b_ezsigndocument_sendtoged, obj_audit, s_ezsigndocument_externalid, i_ezsigndocument_ezsignsignatureattachmenttotal, i_ezsigndocument_ezsigndiscussiontotal, i_ezsigndocument_steptotal, i_ezsigndocument_stepcurrent, a_obj_ezsignfoldersignerassociationstatus, a_obj_ezsigndocumentdependency].hash
     end
 
     # Builds the object from hash

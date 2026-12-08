@@ -22,6 +22,7 @@
 | **i_ezsignfoldertype_fontsizeannotation** | **Integer** | Font size for annotations | [optional] |
 | **i_ezsignfoldertype_fontsizeformfield** | **Integer** | Font size for form fields | [optional] |
 | **e_ezsignfoldertype_documentmerge** | [**FieldEEzsignfoldertypeDocumentmerge**](FieldEEzsignfoldertypeDocumentmerge.md) |  | [optional][default to &#39;No&#39;] |
+| **e_ezsignfoldertype_disposal** | [**FieldEEzsignfoldertypeDisposal**](FieldEEzsignfoldertypeDisposal.md) |  | [optional] |
 
 ## Example
 
@@ -46,7 +47,8 @@ instance = EzmaxApi::CustomEzsignfoldertypeResponse.new(
   i_ezsignfoldertype_deadlinedays: 5,
   i_ezsignfoldertype_fontsizeannotation: 10,
   i_ezsignfoldertype_fontsizeformfield: 12,
-  e_ezsignfoldertype_documentmerge: null
+  e_ezsignfoldertype_documentmerge: null,
+  e_ezsignfoldertype_disposal: null
 )
 ```
 

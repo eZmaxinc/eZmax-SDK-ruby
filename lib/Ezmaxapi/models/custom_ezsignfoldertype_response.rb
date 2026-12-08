@@ -69,6 +69,8 @@ module EzmaxApi
 
     attr_accessor :e_ezsignfoldertype_documentmerge
 
+    attr_accessor :e_ezsignfoldertype_disposal
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -111,7 +113,8 @@ module EzmaxApi
         :'i_ezsignfoldertype_deadlinedays' => :'iEzsignfoldertypeDeadlinedays',
         :'i_ezsignfoldertype_fontsizeannotation' => :'iEzsignfoldertypeFontsizeannotation',
         :'i_ezsignfoldertype_fontsizeformfield' => :'iEzsignfoldertypeFontsizeformfield',
-        :'e_ezsignfoldertype_documentmerge' => :'eEzsignfoldertypeDocumentmerge'
+        :'e_ezsignfoldertype_documentmerge' => :'eEzsignfoldertypeDocumentmerge',
+        :'e_ezsignfoldertype_disposal' => :'eEzsignfoldertypeDisposal'
       }
     end
 
@@ -145,7 +148,8 @@ module EzmaxApi
         :'i_ezsignfoldertype_deadlinedays' => :'Integer',
         :'i_ezsignfoldertype_fontsizeannotation' => :'Integer',
         :'i_ezsignfoldertype_fontsizeformfield' => :'Integer',
-        :'e_ezsignfoldertype_documentmerge' => :'FieldEEzsignfoldertypeDocumentmerge'
+        :'e_ezsignfoldertype_documentmerge' => :'FieldEEzsignfoldertypeDocumentmerge',
+        :'e_ezsignfoldertype_disposal' => :'FieldEEzsignfoldertypeDisposal'
       }
     end
 
@@ -255,6 +259,10 @@ module EzmaxApi
         self.e_ezsignfoldertype_documentmerge = attributes[:'e_ezsignfoldertype_documentmerge']
       else
         self.e_ezsignfoldertype_documentmerge = 'No'
+      end
+
+      if attributes.key?(:'e_ezsignfoldertype_disposal')
+        self.e_ezsignfoldertype_disposal = attributes[:'e_ezsignfoldertype_disposal']
       end
     end
 
@@ -469,7 +477,8 @@ module EzmaxApi
           i_ezsignfoldertype_deadlinedays == o.i_ezsignfoldertype_deadlinedays &&
           i_ezsignfoldertype_fontsizeannotation == o.i_ezsignfoldertype_fontsizeannotation &&
           i_ezsignfoldertype_fontsizeformfield == o.i_ezsignfoldertype_fontsizeformfield &&
-          e_ezsignfoldertype_documentmerge == o.e_ezsignfoldertype_documentmerge
+          e_ezsignfoldertype_documentmerge == o.e_ezsignfoldertype_documentmerge &&
+          e_ezsignfoldertype_disposal == o.e_ezsignfoldertype_disposal
     end
 
     # @see the `==` method
@@ -481,7 +490,7 @@ module EzmaxApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pki_ezsignfoldertype_id, fki_font_id_annotation, fki_font_id_formfield, fki_font_id_signature, s_ezsignfoldertype_name_x, b_ezsignfoldertype_sendproofezsignsigner, b_ezsignfoldertype_allowdownloadattachmentezsignsigner, b_ezsignfoldertype_allowdownloadproofezsignsigner, b_ezsignfoldertype_automaticsignature, b_ezsignfoldertype_delegate, b_ezsignfoldertype_discussion, b_ezsignfoldertype_reassignezsignsigner, b_ezsignfoldertype_reassignuser, b_ezsignfoldertype_reassigngroup, i_ezsignfoldertype_deadlinedays, i_ezsignfoldertype_fontsizeannotation, i_ezsignfoldertype_fontsizeformfield, e_ezsignfoldertype_documentmerge].hash
+      [pki_ezsignfoldertype_id, fki_font_id_annotation, fki_font_id_formfield, fki_font_id_signature, s_ezsignfoldertype_name_x, b_ezsignfoldertype_sendproofezsignsigner, b_ezsignfoldertype_allowdownloadattachmentezsignsigner, b_ezsignfoldertype_allowdownloadproofezsignsigner, b_ezsignfoldertype_automaticsignature, b_ezsignfoldertype_delegate, b_ezsignfoldertype_discussion, b_ezsignfoldertype_reassignezsignsigner, b_ezsignfoldertype_reassignuser, b_ezsignfoldertype_reassigngroup, i_ezsignfoldertype_deadlinedays, i_ezsignfoldertype_fontsizeannotation, i_ezsignfoldertype_fontsizeformfield, e_ezsignfoldertype_documentmerge, e_ezsignfoldertype_disposal].hash
     end
 
     # Builds the object from hash

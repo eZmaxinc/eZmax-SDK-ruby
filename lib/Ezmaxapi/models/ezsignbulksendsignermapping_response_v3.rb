@@ -25,6 +25,12 @@ module EzmaxApi
     # The unique ID of the User
     attr_accessor :fki_user_id
 
+    # The last name of the user
+    attr_accessor :s_user_lastname
+
+    # The first name of the user
+    attr_accessor :s_user_firstname
+
     attr_accessor :e_ezsignbulksendsignermapping_role
 
     # The description of the Ezsignbulksendsignermapping
@@ -58,6 +64,8 @@ module EzmaxApi
         :'pki_ezsignbulksendsignermapping_id' => :'pkiEzsignbulksendsignermappingID',
         :'fki_ezsignbulksend_id' => :'fkiEzsignbulksendID',
         :'fki_user_id' => :'fkiUserID',
+        :'s_user_lastname' => :'sUserLastname',
+        :'s_user_firstname' => :'sUserFirstname',
         :'e_ezsignbulksendsignermapping_role' => :'eEzsignbulksendsignermappingRole',
         :'s_ezsignbulksendsignermapping_description' => :'sEzsignbulksendsignermappingDescription'
       }
@@ -79,6 +87,8 @@ module EzmaxApi
         :'pki_ezsignbulksendsignermapping_id' => :'Integer',
         :'fki_ezsignbulksend_id' => :'Integer',
         :'fki_user_id' => :'Integer',
+        :'s_user_lastname' => :'String',
+        :'s_user_firstname' => :'String',
         :'e_ezsignbulksendsignermapping_role' => :'FieldEEzsignbulksendsignermappingRole',
         :'s_ezsignbulksendsignermapping_description' => :'String'
       }
@@ -130,6 +140,14 @@ module EzmaxApi
 
       if attributes.key?(:'fki_user_id')
         self.fki_user_id = attributes[:'fki_user_id']
+      end
+
+      if attributes.key?(:'s_user_lastname')
+        self.s_user_lastname = attributes[:'s_user_lastname']
+      end
+
+      if attributes.key?(:'s_user_firstname')
+        self.s_user_firstname = attributes[:'s_user_firstname']
       end
 
       if attributes.key?(:'e_ezsignbulksendsignermapping_role')
@@ -248,6 +266,8 @@ module EzmaxApi
           pki_ezsignbulksendsignermapping_id == o.pki_ezsignbulksendsignermapping_id &&
           fki_ezsignbulksend_id == o.fki_ezsignbulksend_id &&
           fki_user_id == o.fki_user_id &&
+          s_user_lastname == o.s_user_lastname &&
+          s_user_firstname == o.s_user_firstname &&
           e_ezsignbulksendsignermapping_role == o.e_ezsignbulksendsignermapping_role &&
           s_ezsignbulksendsignermapping_description == o.s_ezsignbulksendsignermapping_description
     end
@@ -261,7 +281,7 @@ module EzmaxApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pki_ezsignbulksendsignermapping_id, fki_ezsignbulksend_id, fki_user_id, e_ezsignbulksendsignermapping_role, s_ezsignbulksendsignermapping_description].hash
+      [pki_ezsignbulksendsignermapping_id, fki_ezsignbulksend_id, fki_user_id, s_user_lastname, s_user_firstname, e_ezsignbulksendsignermapping_role, s_ezsignbulksendsignermapping_description].hash
     end
 
     # Builds the object from hash
